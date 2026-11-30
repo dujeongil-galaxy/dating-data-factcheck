@@ -4,6 +4,13 @@
 > 扩展约定只写长期规则摘要。每条都带**真实提交哈希**；时间取
 > `git log -1 --format="%h|%ad" --date=format:'%Y-%m-%d %H:%M'`（author date，不用 `%cd`）。
 
+## 2026-12-01 02:50 · `8d8e028` · 补齐友情链接区未闭合的 section 标签，修复站点检查 CI
+
+- **起因**：GitHub 通知显示「站点检查」#31 失败（另 #30 同样失败）。本地复现 `check_site.py`：`index.html` 行 601 的 `<section id="friend-links">` 没有 `</section>`，`</body>` / `</html>` 直接顶上来，报三处标签不配对 + 未闭合。
+- **根因**：`54ba698` 把友情链接区从横排改竖排时，插入了 `<section>` 包裹但漏写闭合标签；en/jp/ko 三张生成页由 `i18n_build.py` 从源页复制同一缺陷。
+- **改动**：中文源页 `index.html` 的 `</ul>` 后补 `</section>`，再跑 `scripts/i18n_build.py` 重建 18 页，四语 `index.html` 同步闭合。
+- **验证**：四道门禁全绿——`check_site` / `check_readme` / `check_promo_modal` / `i18n_verify`，生成页与构建器逐字节同步；故障注入把 `</section>` 删掉后 `check_site` 判红，还原后通过。
+
 ## 2026-11-17 22:57 · `448701e` · 接入 Google AdSense：六源页挂载元标记与 Auto Ads 脚本
 
 - **起因**：站长指令「我的其他站点，也推送广告」。AdSense 已以子域名 dujeongil-galaxy.github.io 登记并验证（ca-pub-5270311938787209），本站属同主机子路径，Auto Ads 为主机级开关，过审后四语 24 页自动投放。

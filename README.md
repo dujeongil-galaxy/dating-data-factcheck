@@ -260,6 +260,10 @@ Actions → README 检查 → 右侧 **Run workflow** → 分支选 `main` → *
 
 按时间倒序，包含做错过又修掉的项，如实记录。
 
+**2026-12-01**（代码提交 `8d8e028`，2026-12-01 02:50）
+
+- **修复友情链接区未闭合标签导致的站点检查 CI 失败**：GitHub 通知「站点检查」#30 / #31 失败。根因是 `54ba698` 改友情链接竖排时插入了 `<section id="friend-links">` 却漏写 `</section>`，`check_site.py` 报 `</body>` / `</html>` 标签不配对、`<section>` 未闭合；en/jp/ko 生成页由 `i18n_build.py` 从源页复制同一缺陷。修法：中文源页补 `</section>`，重建 18 张生成页。四道门禁全绿，故障注入删掉闭合标签后 `check_site` 判红、还原通过。
+
 **2026-11-17**（代码提交 `448701e`，2026-11-17 22:57）
 
 - **接入 Google AdSense（站长指令「我的其他站点，也推送广告」）**：六个中文源页 `</head>` 前幂等插入 `google-adsense-account` 元标记（ca-pub-5270311938787209）与 `adsbygoogle.js`；en/jp/ko 18 张生成页由 `i18n_build.py` 重建（标记无中文字符串、随模板透传，i18n 字典零改动）。`check_site.py` 的「零外部依赖」检查新增唯一白名单 `pagead2.googlesyndication.com`——广告脚本属内容变现例外，其余外链 script 维持判红。`check_site` / `check_promo_modal` / `check_readme` / `i18n_verify` 全绿；Auto Ads 为主机级开关，过审后四语 24 页自动投放，如遇遮挡用「排除的区域」避让。
