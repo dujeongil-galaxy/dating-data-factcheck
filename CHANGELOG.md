@@ -4,6 +4,13 @@
 > 扩展约定只写长期规则摘要。每条都带**真实提交哈希**；时间取
 > `git log -1 --format="%h|%ad" --date=format:'%Y-%m-%d %H:%M'`（author date，不用 `%cd`）。
 
+## 2026-12-04 17:55 · `81af3e6` · 哈韩友链与推广弹窗改 why-i-like-korea 新域名
+
+- **起因**：站长「其他站点挂的友链，也需要同步修改」。哈韩站仓库由 `a-reason-for-korea` 改名 `why-i-like-korea`，旧 Pages 路径 404，本站两处引用（中文源页友链区、推广弹窗）点开即死链。
+- **改动**：中文源 `index.html` 友链 href 改新域名；`promo-modal.js` 推广链接 href 改新域名、注释留旧名可追溯；`index.html` 缓存号 `?v=4→5`；`en/jp/ko` 三语页由 `i18n_build.py` 重建。
+- **校验同步**：`check_promo_modal.py` 的 `NOTE_LINK_HREF` 改新域名，新增 `NOTE_LINK_OLD` 反向断言 + 回潮故障注入（SELF-TEST 11→12），缓存号断言 4→5；README 规则段同步新 href / v5 / 12 组注入。
+- **验证**：`check_site.py` / `check_readme.py` / `i18n_verify.py`（26/26 注入）/ `check_promo_modal.py`（12/12 注入）全部通过。
+
 ## 2026-12-01 02:50 · `8d8e028` · 补齐友情链接区未闭合的 section 标签，修复站点检查 CI
 
 - **起因**：GitHub 通知显示「站点检查」#31 失败（另 #30 同样失败）。本地复现 `check_site.py`：`index.html` 行 601 的 `<section id="friend-links">` 没有 `</section>`，`</body>` / `</html>` 直接顶上来，报三处标签不配对 + 未闭合。
