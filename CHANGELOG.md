@@ -1,3 +1,7 @@
+### 2026-12-04 · 友链新增 crab-pain（二次改名 one-crab-note → crab-pain）
+- 中文源 index.html 友链列表新增「螃蟹有痛觉吗？」→ https://dujeongil-galaxy.github.io/crab-pain/ ，TSV 补四语站名与描述（Do Crabs Feel Pain? / カニに痛覚はあるのか？ / 게에게 통각이 있을까?），重建 en/jp/ko 各 6 页。
+- i18n_verify 480 词条 / 26 组故障注入全判红；check_site / check_promo_modal 全绿。
+
 # 变更记录 · 婚恋数据核查台
 
 > 全量事实记录以本文件为准。`README.md` 的「变更记录」保留按时间倒序的逐批叙述，
