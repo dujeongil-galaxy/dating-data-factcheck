@@ -7,7 +7,8 @@
    ⚠️ 不是「备注 · 这是站长的第三个新网站」：站长 2026-11-13 更正，这行字的定位是
    推广第三个站，不是给自己贴一条备注。别再改回「备注」口径。
    站长 2026-11-13 更正：第三个新网站就是
-   https://dujeongil-galaxy.github.io/a-reason-for-korea/ （哈韩，也要有一个理由）。
+   https://dujeongil-galaxy.github.io/why-i-like-korea/ （哈韩，也要有一个理由）。
+   2026-12-04 仓库由旧名改为 why-i-like-korea，旧域名已 404，勿回退。
 
    与 shuangxiugou 版一致的三条约束：
      ① 遮罩不绑定任何关闭事件；② 不监听 Esc；③ × 是唯一关闭入口。
@@ -38,7 +39,7 @@
     notePrefix: '顺便推广一下站长的第三个网站：',
     noteLink: {
       text: '哈韩，也要有一个理由',
-      href: 'https://dujeongil-galaxy.github.io/a-reason-for-korea/'
+      href: 'https://dujeongil-galaxy.github.io/why-i-like-korea/'
     },
     countLabel: '秒后可关闭',
     readyLabel: '点右上角 × 关闭'

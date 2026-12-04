@@ -21,10 +21,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 JS_PATH = os.path.join(ROOT, "promo-modal.js")
 INDEX_PATH = os.path.join(ROOT, "index.html")
 
-SCRIPT_TAG = '<script defer src="./promo-modal.js?v=4"></script>'
+SCRIPT_TAG = '<script defer src="./promo-modal.js?v=5"></script>'
 NOTE = "推广一下站长的第三个网站"
 NOTE_BANNED = "备注"
-NOTE_LINK_HREF = "https://dujeongil-galaxy.github.io/a-reason-for-korea/"
+# 2026-12-04 仓库改名：a-reason-for-korea → why-i-like-korea，旧域名已 404。
+NOTE_LINK_HREF = "https://dujeongil-galaxy.github.io/why-i-like-korea/"
+NOTE_LINK_OLD = "https://dujeongil-galaxy.github.io/a-reason-for-korea/"
 NOTE_LINK_TEXT = "哈韩，也要有一个理由"
 READY_LABEL = "点右上角 × 关闭"
 LOCK_RE = re.compile(r"var\s+LOCK_MS\s*=\s*5000\s*;")
@@ -61,15 +63,17 @@ def validate(js, html):
     if NOTE_BANNED in code:
         errors.append("可见文案又出现「备注」二字 —— 站长要的是推广第三个站，不是备注")
     if NOTE_LINK_HREF not in js:
-        errors.append("推广链接没有指向第三个新网站 a-reason-for-korea")
+        errors.append("推广链接没有指向第三个新网站 why-i-like-korea")
+    if NOTE_LINK_OLD in js:
+        errors.append("推广链接仍指向已 404 的旧域名 a-reason-for-korea（2026-12-04 改名）")
     if NOTE_LINK_TEXT not in js:
         errors.append("推广链接文字缺失「%s」" % NOTE_LINK_TEXT)
     if READY_LABEL not in js:
         errors.append("到点后没有提示「%s」" % READY_LABEL)
     if SCRIPT_TAG not in html:
-        errors.append("index.html 没有挂载 promo-modal.js?v=4")
-    if re.search(r"promo-modal\.js\?v=(?!4\b)", html):
-        errors.append("index.html 里的 promo-modal.js 缓存号不是 4")
+        errors.append("index.html 没有挂载 promo-modal.js?v=5")
+    if re.search(r"promo-modal\.js\?v=(?!5\b)", html):
+        errors.append("index.html 里的 promo-modal.js 缓存号不是 5")
     # 2026-11-13 站长追加：「不要 15 分钟冷却，刷新首页必弹」。
     # 源码里不得再出现任何冷却 / 记时间戳逻辑。
     if re.search(r"inCooldown|cooldownMs|markShown|readLastShown|storageKey", code):
@@ -96,10 +100,12 @@ def self_test(js, html):
          lambda s, h: (s.replace(NOTE, "备注 · " + NOTE), h)),
         ("推广链接被改去别的站",
          lambda s, h: (s.replace(NOTE_LINK_HREF, "https://example.com/wrong-site"), h)),
+        ("推广链接回潮到旧域名 a-reason-for-korea",
+         lambda s, h: (s.replace(NOTE_LINK_HREF, NOTE_LINK_OLD), h)),
         ("到点提示被删",
          lambda s, h: (s.replace(READY_LABEL, "现在可以关闭了"), h)),
         ("缓存号回退",
-         lambda s, h: (s, h.replace("promo-modal.js?v=4", "promo-modal.js?v=0"))),
+         lambda s, h: (s, h.replace("promo-modal.js?v=5", "promo-modal.js?v=0"))),
         ("冷却逻辑被加回",
          lambda s, h: (s + "\nvar cooldownMs = 15 * 60 * 1000;\n", h)),
         ("脚本挂载被删",
@@ -133,7 +139,7 @@ def main():
     for e in errors:
         print("✗ %s" % e)
     if not errors:
-        print("✓ 弹窗规格：5 秒锁定 / 仅 × 可关 / 遮罩与 Esc 不关 / 推广句与指向 a-reason-for-korea 的链接齐备 / 可见文案无「备注」/ 无 15 分钟冷却（刷新必弹）/ ?v=4 已挂")
+        print("✓ 弹窗规格：5 秒锁定 / 仅 × 可关 / 遮罩与 Esc 不关 / 推广句与指向 why-i-like-korea 的链接齐备 / 可见文案无「备注」/ 无 15 分钟冷却（刷新必弹）/ ?v=5 已挂")
 
     print("\n--- 故障注入自检 ---")
     selftest_ok = self_test(js, html)
