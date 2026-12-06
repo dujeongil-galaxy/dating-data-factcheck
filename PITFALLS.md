@@ -103,3 +103,10 @@
 **坑**：① `check_site.py` 连**注释里的 URL** 也当外链做可达性检查——注释里想留旧域名做留档，只能写裸 slug、不能带 `https://` 和完整路径，否则判红；② 中文源页改了必须重跑 `scripts/i18n_build.py`，否则 en/ja/ko 生成页还是旧链接，`i18n_verify.py` 判红；③ 推广弹窗 JS 改了必须 bump `?v`，否则浏览器缓存旧脚本；④ 检查器的故障注入目标串随 href 改变，要同步更新，否则注入找不到目标而静默失效。
 
 **机器强制**：`check_promo_modal.py` 新增 `NOTE_LINK_OLD` 反向断言与「回潮到旧域名」注入，SELF-TEST 11→12；本次全部判红。
+
+## 2026-12-06 · 提交 `922de56` · hreflang「只补缺失」导致语言目录改名后全站仍指旧路径
+
+- **现象**：`git mv jp/ ja/`、构建器 `LANGS` 改成 `['en','ja','ko']` 并重建后，`i18n_verify.py` 全绿，但 18 张页的 `<link rel="alternate" hreflang="ja" href="…/jp/…">` 一条没变。
+- **根因**：`inject_sources()` 用 `if 'rel="alternate" hreflang="zh"' not in src` 判断，只要已有 4 条就跳过；校验器只比对生成页与「源页重建」是否一致，源页旧块被原样复制，所以一致性校验反而替错误背书。
+- **修法**：注入改为整块 `re.sub` 回流 `hreflang_for_page()`；校验器增加「源页 / 生成页不得含 `SITE + 'jp/'`」和「hreflang 块必须等于当前生成规则」两组断言，故障注入从 26 增到 27。
+- **规则**：语言码 `jp` 是错的（ISO 639-1 日语是 `ja`），但 `jp-attacks` 是仓库名、`amazon.co.jp` / `itunes.apple.com/jp` 是国家域名，不在替换范围。
