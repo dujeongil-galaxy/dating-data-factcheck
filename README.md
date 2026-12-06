@@ -71,7 +71,7 @@
 
 **弹窗的机器强制**：`.github/scripts/check_promo_modal.py` 逐项核对 5 秒常量、× 绑定、遮罩 / Esc 不得绑定 close、推广句原话（反向断言：去注释后的可见文案出现「备注」即判红）、指向 `why-i-like-korea` 的链接（href + 文字，旧域名回潮单独判红）、到点提示、无冷却逻辑残留、`index.html` 的 `?v=5` 挂载，并内置 **12 组**故障注入自检（每次运行都验证校验器本身能抓到回退）。检查器挂在「站点检查」workflow 里，`*.js` 也在 push 触发路径中。改 `LOCK_MS`、缓存号、推广句或第三个站的链接都要同步改断言与检查器常量。
 
-**四语规则（2026-11-16 站长指令，长期有效）。** 六张中文页（`index / anti-scam / rules / expectations / picks / 404`）是**唯一文案源**；`scripts/i18n-data.tsv` 是「中文原文 → en / jp / ko」的 465 条字典；`scripts/i18n_build.py` 由中文页生成 `en/`、`jp/`、`ko/` 各 6 页共 **18 张完整独立 HTML**。生成页关掉 JS 也能读、URL 可单独分享、零外部依赖，**不接任何在线机翻服务**。改文案只改中文源页 + 字典，随后依次跑 `--inject` 与构建；**不许手改 `en/`、`jp/`、`ko/` 里的任何文件**，CI 会重建并用 `git diff --exit-code` 把改动顶回去。
+**四语规则（2026-11-16 站长指令，长期有效）。** 六张中文页（`index / anti-scam / rules / expectations / picks / 404`）是**唯一文案源**；`scripts/i18n-data.tsv` 是「中文原文 → en/ja/ko」的 465 条字典；`scripts/i18n_build.py` 由中文页生成 `en/`、`ja/`、`ko/` 各 6 页共 **18 张完整独立 HTML**。生成页关掉 JS 也能读、URL 可单独分享、零外部依赖，**不接任何在线机翻服务**。改文案只改中文源页 + 字典，随后依次跑 `--inject` 与构建；**不许手改 `en/`、`ja/`、`ko/` 里的任何文件**，CI 会重建并用 `git diff --exit-code` 把改动顶回去。
 
 **语言菜单是单独一个点击可下拉的控件**：`<details class="lang-switch">` 纯 CSS、零 JS。桌面收起态显示 `中文 / English / 日本語 / 한국어` 全称；**手机版（≤640px）必须显示 `CN / EN / JP / KR`**。长名在手机端用 `clip:rect(0,0,0,0)` 视觉隐藏但保留给屏读，**不许改成 `display:none`**（屏读会丢语言名）。当前语种高亮 `is-current` 并带 `aria-current="page"`；四语链接顺序固定 `zh → en → jp → ko`。生成页的 `html lang`、`canonical`、`og:url`、`og:locale` 一律按该语种本地化，站内资源与链接一律加 `../`。
 
@@ -89,10 +89,10 @@
 ├── expectations.html   # 双向约定独立页
 ├── picks.html          # 推荐与避雷页（视频 / 付费 / 抖音推荐 / 避雷）
 ├── shot-vault.js       # .enc 密文本地解密 → blob: 地址写进 img.src
-├── en/ jp/ ko/         # 各 6 张译文页，由 i18n_build.py 生成，禁止手改
+├── en/ja/ko/         # 各 6 张译文页，由 i18n_build.py 生成，禁止手改
 ├── scripts/
 │   ├── encrypt-shots.mjs  # 仓库外明文 → assets/*.enc（含往返自检）
-│   ├── i18n-data.tsv      # 中文原文 → en/jp/ko 字典（465 条）
+│   ├── i18n-data.tsv      # 中文原文 → en/ja/ko 字典（465 条）
 │   ├── i18n_build.py      # --inject 注入菜单；默认生成 18 张译文页
 │   └── i18n_verify.py     # 四语断言 + 25 组定向故障注入
 ├── assets/             # 只放密文，不放明文素材
@@ -185,7 +185,7 @@ Markdown 表格每一行的竖线数量必须与表头完全相同，分隔行�
 最常见的两条：
 
 - **「与字典/中文源页不同步（需重跑 i18n_build.py）」**：改了中文源页或 `i18n-data.tsv` 却没重建。依次跑 `python scripts/i18n_build.py --inject`、`python scripts/i18n_build.py`，把生成的 18 页一起提交。
-- **「重建零 diff」判红**：多半是手改了 `en/`、`jp/`、`ko/` 里的页面，或者本机把换行转成了 CRLF。前者按上一条重建覆盖；后者检查 `.gitattributes` 是否被删（它把 HTML/TSV/PY/YML/MD 锁成 LF）。
+- **「重建零 diff」判红**：多半是手改了 `en/`、`ja/`、`ko/` 里的页面，或者本机把换行转成了 CRLF。前者按上一条重建覆盖；后者检查 `.gitattributes` 是否被删（它把 HTML/TSV/PY/YML/MD 锁成 LF）。
 
 字典里出现新中文片段而没译文时，构建器会直接报「未翻译文本 N 条」并退出，把列出的原文补进 `i18n-data.tsv` 三语译文即可。`i18n_verify.py` 的 `SELF-TEST` 若不是 `25/25`，说明某条断言没被自己的故障注入覆盖，先修断言再提交。
 
@@ -265,11 +265,11 @@ Actions → README 检查 → 右侧 **Run workflow** → 分支选 `main` → *
 
 **2026-12-01**（代码提交 `8d8e028`，2026-12-01 02:50）
 
-- **修复友情链接区未闭合标签导致的站点检查 CI 失败**：GitHub 通知「站点检查」#30 / #31 失败。根因是 `54ba698` 改友情链接竖排时插入了 `<section id="friend-links">` 却漏写 `</section>`，`check_site.py` 报 `</body>` / `</html>` 标签不配对、`<section>` 未闭合；en/jp/ko 生成页由 `i18n_build.py` 从源页复制同一缺陷。修法：中文源页补 `</section>`，重建 18 张生成页。四道门禁全绿，故障注入删掉闭合标签后 `check_site` 判红、还原通过。
+- **修复友情链接区未闭合标签导致的站点检查 CI 失败**：GitHub 通知「站点检查」#30 / #31 失败。根因是 `54ba698` 改友情链接竖排时插入了 `<section id="friend-links">` 却漏写 `</section>`，`check_site.py` 报 `</body>` / `</html>` 标签不配对、`<section>` 未闭合；en/ja/ko 生成页由 `i18n_build.py` 从源页复制同一缺陷。修法：中文源页补 `</section>`，重建 18 张生成页。四道门禁全绿，故障注入删掉闭合标签后 `check_site` 判红、还原通过。
 
 **2026-11-17**（代码提交 `448701e`，2026-11-17 22:57）
 
-- **接入 Google AdSense（站长指令「我的其他站点，也推送广告」）**：六个中文源页 `</head>` 前幂等插入 `google-adsense-account` 元标记（ca-pub-5270311938787209）与 `adsbygoogle.js`；en/jp/ko 18 张生成页由 `i18n_build.py` 重建（标记无中文字符串、随模板透传，i18n 字典零改动）。`check_site.py` 的「零外部依赖」检查新增唯一白名单 `pagead2.googlesyndication.com`——广告脚本属内容变现例外，其余外链 script 维持判红。`check_site` / `check_promo_modal` / `check_readme` / `i18n_verify` 全绿；Auto Ads 为主机级开关，过审后四语 24 页自动投放，如遇遮挡用「排除的区域」避让。
+- **接入 Google AdSense（站长指令「我的其他站点，也推送广告」）**：六个中文源页 `</head>` 前幂等插入 `google-adsense-account` 元标记（ca-pub-5270311938787209）与 `adsbygoogle.js`；en/ja/ko 18 张生成页由 `i18n_build.py` 重建（标记无中文字符串、随模板透传，i18n 字典零改动）。`check_site.py` 的「零外部依赖」检查新增唯一白名单 `pagead2.googlesyndication.com`——广告脚本属内容变现例外，其余外链 script 维持判红。`check_site` / `check_promo_modal` / `check_readme` / `i18n_verify` 全绿；Auto Ads 为主机级开关，过审后四语 24 页自动投放，如遇遮挡用「排除的区域」避让。
 
 **2026-11-16**（代码提交 `97cb6ad`，2026-11-16 21:16）
 
@@ -279,7 +279,7 @@ Actions → README 检查 → 右侧 **Run workflow** → 分支选 `main` → *
 
 **2026-11-16**（代码提交 `ff1457f`，2026-11-16 15:23）
 
-- **新增中英日韩四语（站长指令：「新增中英日韩，注意手机版显示为 CN、EN、JP、KR，建议还是单独做一个点击可下拉的菜单」）**：按站长确认的「照搬哈韩站·完整四语」方案落地——不接在线机翻，六张中文页是唯一文案源，`scripts/i18n-data.tsv` 收录 **465 条**中文原文 → en / jp / ko 译文（约 1.34 万字），`scripts/i18n_build.py` 生成 `en/`、`jp/`、`ko/` 各 6 页共 **18 张完整独立 HTML**。生成页自带本地化的 `html lang`、`canonical`、`og:url`、`og:locale`，站内资源统一加 `../`，关掉 JS 也能读、URL 可单独分享、零外部依赖。
+- **新增中英日韩四语（站长指令：「新增中英日韩，注意手机版显示为 CN、EN、JP、KR，建议还是单独做一个点击可下拉的菜单」）**：按站长确认的「照搬哈韩站·完整四语」方案落地——不接在线机翻，六张中文页是唯一文案源，`scripts/i18n-data.tsv` 收录 **465 条**中文原文 → en/ja/ko 译文（约 1.34 万字），`scripts/i18n_build.py` 生成 `en/`、`ja/`、`ko/` 各 6 页共 **18 张完整独立 HTML**。生成页自带本地化的 `html lang`、`canonical`、`og:url`、`og:locale`，站内资源统一加 `../`，关掉 JS 也能读、URL 可单独分享、零外部依赖。
 - **语言切换器**：`<details class="lang-switch">` 纯 CSS 点击下拉，桌面显示 `中文 / English / 日本語 / 한국어`，**手机 ≤640px 显示 `CN / EN / JP / KR`**；长名用 `clip:rect(0,0,0,0)` 视觉隐藏但保留给屏读，当前语种高亮 `is-current` + `aria-current`。六张中文页各补 4 条 hreflang，菜单只是链接，中文源页不做运行时翻译。
 - **配套机器强制三层**：`scripts/i18n_verify.py` 做纯函数断言（字典、菜单、18 页逐字节同步、SEO 本地化、`../` 路径、中文原文残留、script 内中文串），**25 组定向故障注入**每组都必须命中自己那条断言的报错（不是被「与源页不同步」兜底捞住），另验证 `--inject` 幂等与生成器在源页缺 canonical 时自动补 9 个本地化 head 标签。CI 新增两步：跑校验器、重建后 `git diff --exit-code -- en jp ko`；push 触发路径补四个语种目录、字典、构建器与校验器。新增 `.gitattributes` 把换行锁成 LF，防 Windows `core.autocrlf` 让 Ubuntu CI 整页假判红。
 - **验证**：`check_site.py --no-remote` 六页全绿、`check_promo_modal.py` 11/11、`i18n_verify.py` 全绿（VERIFY / GENERATOR / INJECT / SELF-TEST 25/25）、重建零 diff；无头 Edge + CDP **13 个真渲染场景**（1440px 桌面 + 320px 手机、中/英/日/韩、五张内容页与 404），全部无横向溢出，点击下拉生效，手机收起态只显示短码，中文页点 EN 与译文页点 CN 的来回跳转均落到正确页面且 `html lang` / 高亮同步；截图肉眼验收。

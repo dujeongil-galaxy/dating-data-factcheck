@@ -1,5 +1,5 @@
 ### 2026-12-04 · 友链新增 crab-pain（二次改名 one-crab-note → crab-pain）
-- 中文源 index.html 友链列表新增「螃蟹有痛觉吗？」→ https://dujeongil-galaxy.github.io/crab-pain/ ，TSV 补四语站名与描述（Do Crabs Feel Pain? / カニに痛覚はあるのか？ / 게에게 통각이 있을까?），重建 en/jp/ko 各 6 页。
+- 中文源 index.html 友链列表新增「螃蟹有痛觉吗？」→ https://dujeongil-galaxy.github.io/crab-pain/ ，TSV 补四语站名与描述（Do Crabs Feel Pain? / カニに痛覚はあるのか？ / 게에게 통각이 있을까?），重建 en/ja/ko 各 6 页。
 - i18n_verify 480 词条 / 26 组故障注入全判红；check_site / check_promo_modal 全绿。
 
 # 变更记录 · 婚恋数据核查台
@@ -10,29 +10,29 @@
 
 ## 2026-12-06 02:30 · `8776ccc` · 全站检查：补齐新增友链的四语译文
 
-- **起因**：站长要求全站巡检，不能只修发现问题的哈韩站。本站中文源页 12 月 4 日新增 4 条友链（成都地铁 16 年、日本恶性事件记录、隧道火灾怎么逃生、网瘾学校之后），但 TSV 字典没跟上，`i18n_build.py` 报「7 条未翻译」，已发布的 en/jp/ko 友链区仍只有 7 条。
+- **起因**：站长要求全站巡检，不能只修发现问题的哈韩站。本站中文源页 12 月 4 日新增 4 条友链（成都地铁 16 年、日本恶性事件记录、隧道火灾怎么逃生、网瘾学校之后），但 TSV 字典没跟上，`i18n_build.py` 报「7 条未翻译」，已发布的 en/ja/ko 友链区仍只有 7 条。
 - **根因**：本站无 CI 强制 i18n 校验（只有 `readme-check.yml`），本地也没挂 push hook——校验判红照样能推。
-- **改动**：TSV 补 7 条译文，重建 en/jp/ko 各 6 页。
+- **改动**：TSV 补 7 条译文，重建 en/ja/ko 各 6 页。
 - **验证**：`i18n_verify.py` 487 条 / 26/26 故障注入判红；`verify-readme-i18n.mjs` 3/3 判红。`check_site.py` 的 `picks.html` 一条 taptap 外链因本机代理 502 无法验证，与本次改动无关。
 
 ## 2026-12-04 17:55 · `81af3e6` · 哈韩友链与推广弹窗改 why-i-like-korea 新域名
 
 - **起因**：站长「其他站点挂的友链，也需要同步修改」。哈韩站仓库由 `a-reason-for-korea` 改名 `why-i-like-korea`，旧 Pages 路径 404，本站两处引用（中文源页友链区、推广弹窗）点开即死链。
-- **改动**：中文源 `index.html` 友链 href 改新域名；`promo-modal.js` 推广链接 href 改新域名、注释留旧名可追溯；`index.html` 缓存号 `?v=4→5`；`en/jp/ko` 三语页由 `i18n_build.py` 重建。
+- **改动**：中文源 `index.html` 友链 href 改新域名；`promo-modal.js` 推广链接 href 改新域名、注释留旧名可追溯；`index.html` 缓存号 `?v=4→5`；`en/ja/ko` 三语页由 `i18n_build.py` 重建。
 - **校验同步**：`check_promo_modal.py` 的 `NOTE_LINK_HREF` 改新域名，新增 `NOTE_LINK_OLD` 反向断言 + 回潮故障注入（SELF-TEST 11→12），缓存号断言 4→5；README 规则段同步新 href / v5 / 12 组注入。
 - **验证**：`check_site.py` / `check_readme.py` / `i18n_verify.py`（26/26 注入）/ `check_promo_modal.py`（12/12 注入）全部通过。
 
 ## 2026-12-01 02:50 · `8d8e028` · 补齐友情链接区未闭合的 section 标签，修复站点检查 CI
 
 - **起因**：GitHub 通知显示「站点检查」#31 失败（另 #30 同样失败）。本地复现 `check_site.py`：`index.html` 行 601 的 `<section id="friend-links">` 没有 `</section>`，`</body>` / `</html>` 直接顶上来，报三处标签不配对 + 未闭合。
-- **根因**：`54ba698` 把友情链接区从横排改竖排时，插入了 `<section>` 包裹但漏写闭合标签；en/jp/ko 三张生成页由 `i18n_build.py` 从源页复制同一缺陷。
+- **根因**：`54ba698` 把友情链接区从横排改竖排时，插入了 `<section>` 包裹但漏写闭合标签；en/ja/ko 三张生成页由 `i18n_build.py` 从源页复制同一缺陷。
 - **改动**：中文源页 `index.html` 的 `</ul>` 后补 `</section>`，再跑 `scripts/i18n_build.py` 重建 18 页，四语 `index.html` 同步闭合。
 - **验证**：四道门禁全绿——`check_site` / `check_readme` / `check_promo_modal` / `i18n_verify`，生成页与构建器逐字节同步；故障注入把 `</section>` 删掉后 `check_site` 判红，还原后通过。
 
 ## 2026-11-17 22:57 · `448701e` · 接入 Google AdSense：六源页挂载元标记与 Auto Ads 脚本
 
 - **起因**：站长指令「我的其他站点，也推送广告」。AdSense 已以子域名 dujeongil-galaxy.github.io 登记并验证（ca-pub-5270311938787209），本站属同主机子路径，Auto Ads 为主机级开关，过审后四语 24 页自动投放。
-- **改动**：① 六个中文源页 `</head>` 前幂等插入 `google-adsense-account` 元标记与 `adsbygoogle.js`；en/jp/ko 18 张生成页由 `i18n_build.py` 重建（标记无中文字符串、随模板透传，i18n 字典零改动）。② `check_site.py` 的「零外部依赖」检查新增唯一白名单 `pagead2.googlesyndication.com`——广告脚本属内容变现例外，其余外链 script 维持判红。
+- **改动**：① 六个中文源页 `</head>` 前幂等插入 `google-adsense-account` 元标记与 `adsbygoogle.js`；en/ja/ko 18 张生成页由 `i18n_build.py` 重建（标记无中文字符串、随模板透传，i18n 字典零改动）。② `check_site.py` 的「零外部依赖」检查新增唯一白名单 `pagead2.googlesyndication.com`——广告脚本属内容变现例外，其余外链 script 维持判红。
 - **验证**：`i18n_build.py` 重建 18 页成功；`check_site` / `check_promo_modal` / `check_readme` / `i18n_verify` 四道门禁全绿；生成页与构建器逐字节同步。
 
 ## 2026-11-16 21:16 · `97cb6ad` · 修复英文页顶部导航折行溢出压站名
@@ -65,15 +65,15 @@ padding `13px→6px`、nav gap `4px→2px`、容器 `940→970px` 把合计压�
 ## 2026-11-16 15:23 · `ff1457f` · 中英日韩四语独立页 + 点击下拉语言菜单
 
 站长指令：`https://dujeongil-galaxy.github.io/dating-data-factcheck/ 去这里，新增中英日韩，注意手机版显示为CN、EN、JP、KR（建议还是单独做一个点击可下拉的菜单）`。
-选项确认后按「照搬哈韩站·完整四语」落地：六张中文页分别生成 en / jp / ko 独立译文页，零外部依赖、不用在线机翻。
+选项确认后按「照搬哈韩站·完整四语」落地：六张中文页分别生成 en/ja/ko 独立译文页，零外部依赖、不用在线机翻。
 
 **交付内容**
 
 | 项 | 结果 |
 | --- | --- |
 | 中文源页 | 6 张（`index / anti-scam / rules / expectations / picks / 404`），注入语言菜单 CSS、`<details class="lang-switch">`、4 条 hreflang |
-| 译文字典 | `scripts/i18n-data.tsv`，465 条中文原文 → en / jp / ko，约 13383 字；覆盖文本节点、`title / meta content / aria-label / alt` 属性、`<script>` 内两条灯箱提示 |
-| 生成页 | `en/ jp/ ko/` 各 6 页，共 18 张完整独立 HTML；`<html lang>`、canonical、og:url、og:locale 本地化，站内资源 `../` |
+| 译文字典 | `scripts/i18n-data.tsv`，465 条中文原文 → en/ja/ko，约 13383 字；覆盖文本节点、`title / meta content / aria-label / alt` 属性、`<script>` 内两条灯箱提示 |
+| 生成页 | `en/ja/ko/` 各 6 页，共 18 张完整独立 HTML；`<html lang>`、canonical、og:url、og:locale 本地化，站内资源 `../` |
 | 构建器 | `scripts/i18n_build.py`：`--inject` 幂等注入源页；默认由源页生成 18 页；`upsert_meta()` 源页缺 canonical / og 时自动补 |
 | 校验器 | `scripts/i18n_verify.py`：纯函数 `verify(state)` + 25 组定向故障注入 + 生成器自检 + `--inject` 幂等自检 |
 | CI | `.github/workflows/readme-check.yml` 新增两步（跑校验器、重建后 `git diff --exit-code -- en jp ko`），push 路径补四语目录 / 字典 / 构建器 / 校验器 |
@@ -90,7 +90,7 @@ padding `13px→6px`、nav gap `4px→2px`、容器 `940→970px` 把合计压�
 - 无头 Edge + CDP 真渲染 13 场景（1440×900 桌面 / 320×640 手机；中英日韩；五张内容页 + 404）：全部 `overflow:false`，点击下拉生效，手机收起态只显示短码；`overlaps404Number:false`；中文页点 EN → `en/index.html`（`lang=en`、EN 高亮）、译文页点 CN → `index.html`（`lang=zh-CN`、CN 高亮）
 - 截图存于本机 `D:/WorkBuddy-Cache/shots/factcheck-i18n/`（缓存，不进仓库）
 
-**文案源规则**：改文案只改中文源页 + `i18n-data.tsv`，随后 `--inject` + 构建并把 18 页一起提交；禁止手改 `en/ jp/ ko/`。
+**文案源规则**：改文案只改中文源页 + `i18n-data.tsv`，随后 `--inject` + 构建并把 18 页一起提交；禁止手改 `en/ja/ko/`。
 
 **本批只做本地提交，未推送。**
 

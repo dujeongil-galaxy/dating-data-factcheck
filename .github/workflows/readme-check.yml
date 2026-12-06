@@ -7,7 +7,7 @@ on:
       - "*.html"
       - "*.js"
       - "en/**/*.html"
-      - "jp/**/*.html"
+      - "ja/**/*.html"
       - "ko/**/*.html"
       - "scripts/i18n-data.tsv"
       - "scripts/i18n_build.py"
@@ -45,7 +45,7 @@ jobs:
       - name: 检查中英日韩四语（字典 / 18 张生成页 / 语言菜单 / 故障注入自检）
         run: python scripts/i18n_verify.py
 
-      - name: 构建产物必须与中文源页同步（禁止手改 en/jp/ko）
+      - name: 构建产物必须与中文源页同步（禁止手改 en/ja/ko）
         run: |
           python scripts/i18n_build.py
           git diff --exit-code -- en jp ko

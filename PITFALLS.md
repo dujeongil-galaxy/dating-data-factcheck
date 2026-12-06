@@ -19,7 +19,7 @@
 
 **现象**：`SELF-TEST` 明明 15/15 全绿，但定向复核时发现「og:url 指回中文页」这组故障只产生一条「与字典/中文源页不同步」，`og:url` 那条断言根本没被触发。
 
-**根因**：故障用裸 URL 串 `https://…/jp/picks.html` 做 `str.replace(..., 1)`，而这个 URL 在页面里**最先出现在 hreflang 行**，不是 og:url。改的是 hreflang，校验器又没查生成页的 hreflang，于是只有「重建不同步」这个兜底捞住了它。同理「canonical 指向中文页」也改到了 hreflang。只要校验器有逐字节重建比对，任何改动都会被判红，**光看「有报错」等于没验证断言**。
+**根因**：故障用裸 URL 串 `https://…/ja/picks.html` 做 `str.replace(..., 1)`，而这个 URL 在页面里**最先出现在 hreflang 行**，不是 og:url。改的是 hreflang，校验器又没查生成页的 hreflang，于是只有「重建不同步」这个兜底捞住了它。同理「canonical 指向中文页」也改到了 hreflang。只要校验器有逐字节重建比对，任何改动都会被判红，**光看「有报错」等于没验证断言**。
 
 **怎么修**：故障串一律换成完整标签（`<meta property="og:url" content="…">` / `<link rel="canonical" href="…">`），并把 `FAULTS` 从二元组升级成三元组 `(名称, 注入函数, 必须命中的报错子串)`；`main()` 只在 `want in 报错` 时才计数，否则打印 `self-test missed (want …)`。另把「译文页塞回中文原文」的故障从 4 字短词换成字典里的完整中文标题，否则 `visible_text_nodes()` 的 `len(node) >= 8 and node in d` 不会命中。
 
@@ -37,7 +37,7 @@
 
 ## 第 4 章 · 源页没有 canonical，生成器只替换不补
 
-**现象**：`VERIFY FAILED (3)`，全是 `en/404.html`、`jp/404.html`、`ko/404.html` 的 canonical 错误。
+**现象**：`VERIFY FAILED (3)`，全是 `en/404.html`、`ja/404.html`、`ko/404.html` 的 canonical 错误。
 
 **根因**：根目录 `404.html` 原本既没有 `<link rel="canonical">` 也没有 `og:url` / `og:locale`；`build_page()` 用 `re.sub()` 只替换已存在的标签，没有就什么都不做；而校验器要求每张生成页都有本地化 canonical。给校验器开绿灯是错的——译文页本来就该自带 SEO 元数据。
 
@@ -67,13 +67,13 @@
 
 ## 第 1 章 · `check_site.py` 只扫根目录，生成页没人管
 
-**现象**：根目录 6 页 `check_site.py --no-remote` 全绿，但 `en/ jp/ ko/` 18 页完全没被检查。
+**现象**：根目录 6 页 `check_site.py --no-remote` 全绿，但 `en/ja/ko/` 18 页完全没被检查。
 
 **根因**：`main()` 里 `pages = args or sorted(f for f in os.listdir(root) if f.endswith(".html"))`，只列根目录。直接把子目录页塞给它也不行：它的「导航 / 页脚跨页一致性」比的是中文链接集合，译文页一进来就会互不一致而误判红。
 
 **怎么修**：不改动既有检查器，另写 `scripts/i18n_verify.py` 专管生成页；CI 里与 `check_site.py` 并列挂一步，再加「重建零 diff」兜住手改译文页。
 
-**防复发**：`.github/workflows/readme-check.yml` 的 push 路径包含 `en/**/*.html`、`jp/**/*.html`、`ko/**/*.html`、`scripts/i18n-data.tsv`、`scripts/i18n_build.py`、`scripts/i18n_verify.py`；`.gitattributes` 把换行锁 LF，防 Windows `core.autocrlf` 让 Ubuntu CI 整页假判红。
+**防复发**：`.github/workflows/readme-check.yml` 的 push 路径包含 `en/**/*.html`、`ja/**/*.html`、`ko/**/*.html`、`scripts/i18n-data.tsv`、`scripts/i18n_build.py`、`scripts/i18n_verify.py`；`.gitattributes` 把换行锁 LF，防 Windows `core.autocrlf` 让 Ubuntu CI 整页假判红。
 
 ---
 
@@ -81,7 +81,7 @@
 
 **现象**：GitHub 通知「站点检查」#30 / #31 失败，本地 `check_site.py` 报 `index.html` 标签不配对：`</body>` 行 611 栈顶还是 `section`，`<html>` / `<body>` / `<section>` 三处未闭合。
 
-**根因**：`54ba698` 把友情链接区从横排改竖排，插入 `<section id="friend-links">` 包裹时没写 `</section>`，原来的 `</ul>` 直接跟 `</body>`。浏览器会容错自动闭合，肉眼看页面完全正常，只有结构检查器抓得到；en/jp/ko 生成页从源页复制同一缺陷。
+**根因**：`54ba698` 把友情链接区从横排改竖排，插入 `<section id="friend-links">` 包裹时没写 `</section>`，原来的 `</ul>` 直接跟 `</body>`。浏览器会容错自动闭合，肉眼看页面完全正常，只有结构检查器抓得到；en/ja/ko 生成页从源页复制同一缺陷。
 
 **防复发**：新增包裹元素时成对写完开闭标签再填内容。CI 的 `check_site.py` 标签栈检查是唯一能抓这类问题的关卡，别因为「页面看着没问题」就跳过它；改中文源页后必须跑 `i18n_build.py` 重建生成页，否则四语不同步会在另一道门禁判红。故障注入已验证：删掉 `</section>` 后检查器判红，还原通过。
 
@@ -100,6 +100,6 @@
 
 **根因**：改域名时只扫了改名仓自身，没扫外部引用方。改 Pages 后缀 = 改仓库名，旧路径不像仓库页会重定向，任何一处漏改就是死链。
 
-**坑**：① `check_site.py` 连**注释里的 URL** 也当外链做可达性检查——注释里想留旧域名做留档，只能写裸 slug、不能带 `https://` 和完整路径，否则判红；② 中文源页改了必须重跑 `scripts/i18n_build.py`，否则 en/jp/ko 生成页还是旧链接，`i18n_verify.py` 判红；③ 推广弹窗 JS 改了必须 bump `?v`，否则浏览器缓存旧脚本；④ 检查器的故障注入目标串随 href 改变，要同步更新，否则注入找不到目标而静默失效。
+**坑**：① `check_site.py` 连**注释里的 URL** 也当外链做可达性检查——注释里想留旧域名做留档，只能写裸 slug、不能带 `https://` 和完整路径，否则判红；② 中文源页改了必须重跑 `scripts/i18n_build.py`，否则 en/ja/ko 生成页还是旧链接，`i18n_verify.py` 判红；③ 推广弹窗 JS 改了必须 bump `?v`，否则浏览器缓存旧脚本；④ 检查器的故障注入目标串随 href 改变，要同步更新，否则注入找不到目标而静默失效。
 
 **机器强制**：`check_promo_modal.py` 新增 `NOTE_LINK_OLD` 反向断言与「回潮到旧域名」注入，SELF-TEST 11→12；本次全部判红。

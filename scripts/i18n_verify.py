@@ -126,6 +126,10 @@ def verify(s):
             e.append(tag + ': 缺英文 header 导航防溢出规则')
         if src.count('rel="alternate" hreflang=') != 4:
             e.append(tag + ': hreflang 不是 4 条')
+        if B.hreflang_for_page(fn) not in src:
+            e.append(tag + ': hreflang 块未回流到 /ja/ 语言目录')
+        if B.SITE + 'jp/' in src:
+            e.append(tag + ': 中文源页仍指向 /jp/ 旧语言目录')
         menu = MENU_RE.search(src)
         if not menu:
             e.append(tag + ': 缺语言菜单')
@@ -146,6 +150,8 @@ def verify(s):
                     e.append(tag + ': 与字典/中文源页不同步（需重跑 i18n_build.py）')
             except SystemExit as ex:
                 e.append(tag + ': 重建失败 -> %s' % str(ex)[:80])
+            if B.SITE + 'jp/' in page:
+                e.append(tag + ': 生成页仍指向 /jp/ 旧语言目录')
             if '<html lang="%s">' % B.HTML_LANG[lang] not in page:
                 e.append(tag + ': html lang 错误')
             if '<link rel="canonical" href="%s">' % B.page_url(lang, fn) not in page:
@@ -220,13 +226,17 @@ FAULTS = [
     ('hreflang 少一条', lambda s: edit_src(s, 'picks.html',
      '<link rel="alternate" hreflang="ko"', '<link rel="x" hreflang="ko"'),
      'zh/picks.html: hreflang 不是 4 条'),
+    ('hreflang 退回旧 jp 目录', lambda s: edit_src(s, 'index.html',
+     'https://dujeongil-galaxy.github.io/dating-data-factcheck/ja/',
+     'https://dujeongil-galaxy.github.io/dating-data-factcheck/jp/'),
+     'zh/index.html: hreflang 块未回流到 /ja/ 语言目录'),
     ('生成页 lang 回退 zh-CN', lambda s: edit_page(s, 'en', 'index.html',
      '<html lang="en">', '<html lang="zh-CN">'),
      'en/index.html: html lang 错误'),
-    ('生成页 canonical 指向中文页', lambda s: edit_page(s, 'jp', 'rules.html',
-     '<link rel="canonical" href="https://dujeongil-galaxy.github.io/dating-data-factcheck/jp/rules.html">',
+    ('生成页 canonical 指向中文页', lambda s: edit_page(s, 'ja', 'rules.html',
+     '<link rel="canonical" href="https://dujeongil-galaxy.github.io/dating-data-factcheck/ja/rules.html">',
      '<link rel="canonical" href="https://dujeongil-galaxy.github.io/dating-data-factcheck/rules.html">'),
-     'jp/rules.html: canonical 缺失或指向别处'),
+     'ja/rules.html: canonical 缺失或指向别处'),
     ('og:locale 没本地化', lambda s: edit_page(s, 'en', 'index.html',
      'og:locale" content="en_US"', 'og:locale" content="zh_CN"'),
      'en/index.html: og:locale 缺失或没本地化'),
@@ -248,27 +258,27 @@ FAULTS = [
      'en/anti-scam.html: 当前语言 en 未高亮'),
     ('EN 链接指向日语页', lambda s: edit_page(s, 'ko', 'index.html',
      '<a data-lang-link="en" href="../en/index.html"',
-     '<a data-lang-link="en" href="../jp/index.html"'),
+     '<a data-lang-link="en" href="../ja/index.html"'),
      'ko/index.html: en href 不是'),
-    ('生成页内容被手改', lambda s: s['pages']['jp'].__setitem__(
-     '404.html', s['pages']['jp']['404.html'] + '\n<!-- hand edit -->'),
-     'jp/404.html: 与字典/中文源页不同步'),
+    ('生成页内容被手改', lambda s: s['pages']['ja'].__setitem__(
+     '404.html', s['pages']['ja']['404.html'] + '\n<!-- hand edit -->'),
+     'ja/404.html: 与字典/中文源页不同步'),
     ('script 内中文串没翻译', lambda s: edit_page(s, 'en', 'picks.html',
      'Click anywhere or press Esc to close', '点击任意处或按 Esc 关闭'),
      'script-residue:'),
     ('404 生成页漏掉 canonical', lambda s: edit_page(s, 'en', '404.html',
      '<link rel="canonical" href="https://dujeongil-galaxy.github.io/dating-data-factcheck/en/404.html">', ''),
      'en/404.html: canonical 缺失或指向别处'),
-    ('og:url 指回中文页', lambda s: edit_page(s, 'jp', 'picks.html',
-     '<meta property="og:url" content="https://dujeongil-galaxy.github.io/dating-data-factcheck/jp/picks.html">',
+    ('og:url 指回中文页', lambda s: edit_page(s, 'ja', 'picks.html',
+     '<meta property="og:url" content="https://dujeongil-galaxy.github.io/dating-data-factcheck/ja/picks.html">',
      '<meta property="og:url" content="https://dujeongil-galaxy.github.io/dating-data-factcheck/picks.html">'),
-     'jp/picks.html: og:url 缺失或没本地化'),
+     'ja/picks.html: og:url 缺失或没本地化'),
     ('og:locale 整条丢失', lambda s: edit_page(s, 'ko', 'index.html',
      '<meta property="og:locale" content="ko_KR">', ''),
      'ko/index.html: og:locale 缺失或没本地化'),
-    ('译文页导航漏加 ../', lambda s: edit_page(s, 'jp', 'index.html',
+    ('译文页导航漏加 ../', lambda s: edit_page(s, 'ja', 'index.html',
      'href="../rules.html"', 'href="./rules.html"'),
-     'jp/index.html: 站内资源没加 ../'),
+     'ja/index.html: 站内资源没加 ../'),
     ('译文页引用根目录 assets', lambda s: edit_page(s, 'en', '404.html',
      '<meta charset="UTF-8">', '<meta charset="UTF-8">\n<script src="assets/x.js"></script>'),
      'en/404.html: 站内资源没加 ../'),

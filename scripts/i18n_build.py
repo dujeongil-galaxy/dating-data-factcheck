@@ -2,11 +2,11 @@
 # -*- coding: utf-8 -*-
 """four-language static builder for dating-data-factcheck.
 
-中文六页是唯一文案源。scripts/i18n-data.tsv 是「中文原文 -> en/jp/ko」字典。
+中文六页是唯一文案源。scripts/i18n-data.tsv 是「中文原文 -> en/ja/ko」字典。
 本脚本做两件事：
 
   python scripts/i18n_build.py --inject   给中文六页幂等注入语言菜单 / CSS / hreflang
-  python scripts/i18n_build.py            由中文六页生成 en/ jp/ ko/ 各六页
+  python scripts/i18n_build.py            由中文六页生成 en/ja/ko/ 各六页
 
 生成的页面是完整独立 HTML：关掉 JS 也能读，URL 可单独分享，零外部依赖。
 中文源页不做运行时翻译，语言切换器只是链接。
@@ -24,15 +24,15 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'scripts', 'i18n-data.tsv')
 PAGES = ['index.html', 'anti-scam.html', 'rules.html', 'expectations.html', 'picks.html', '404.html']
-LANGS = ['en', 'jp', 'ko']
-HTML_LANG = {'zh': 'zh-CN', 'en': 'en', 'jp': 'ja', 'ko': 'ko'}
-LANG_ATTR = {'zh': 'zh', 'en': 'en', 'jp': 'ja', 'ko': 'ko'}
+LANGS = ['en', 'ja', 'ko']
+HTML_LANG = {'zh': 'zh-CN', 'en': 'en', 'ja': 'ja', 'ko': 'ko'}
+LANG_ATTR = {'zh': 'zh', 'en': 'en', 'ja': 'ja', 'ko': 'ko'}
 SITE = 'https://dujeongil-galaxy.github.io/dating-data-factcheck/'
-OG_LOCALE = {'en': 'en_US', 'jp': 'ja_JP', 'ko': 'ko_KR'}
-LONG = {'zh': '中文', 'en': 'English', 'jp': '日本語', 'ko': '한국어'}
-SHORT = {'zh': 'CN', 'en': 'EN', 'jp': 'JP', 'ko': 'KR'}
-ARIA = {'zh': '语言切换', 'en': 'Language', 'jp': '言語切り替え', 'ko': '언어 전환'}
-ORDER = ['zh', 'en', 'jp', 'ko']
+OG_LOCALE = {'en': 'en_US', 'ja': 'ja_JP', 'ko': 'ko_KR'}
+LONG = {'zh': '中文', 'en': 'English', 'ja': '日本語', 'ko': '한국어'}
+SHORT = {'zh': 'CN', 'en': 'EN', 'ja': 'JA', 'ko': 'KR'}
+ARIA = {'zh': '语言切换', 'en': 'Language', 'ja': '言語切り替え', 'ko': '언어 전환'}
+ORDER = ['zh', 'en', 'ja', 'ko']
 ATTR_KEYS = {'title', 'alt', 'aria-label', 'placeholder', 'content', 'value', 'label'}
 HAN = re.compile(r'[\u4e00-\u9fff]')
 MENU_RE = re.compile(r'<details class="lang-switch"[\s\S]*?</details>')
@@ -55,18 +55,18 @@ def load_dict():
             p = line.split('\t')
             if len(p) != 4:
                 raise SystemExit('i18n-data.tsv:%d 列数 %d != 4' % (ln, len(p)))
-            k, en, jp, ko = p
+            k, en, ja, ko = p
             if not all(x.strip() for x in p):
                 raise SystemExit('i18n-data.tsv:%d 有空列' % ln)
             if k in out:
                 raise SystemExit('i18n-data.tsv:%d 重复 key %s' % (ln, k[:30]))
-            out[k] = {'en': en, 'jp': jp, 'ko': ko}
+            out[k] = {'en': en, 'ja': ja, 'ko': ko}
     return out
 
 
 # ---------------------------------------------------------------- UI fragments
 CSS = """
-  /* lang-switch: 单独的下拉语言菜单，零 JS；手机端显示 CN/EN/JP/KR */
+  /* lang-switch: 单独的下拉语言菜单，零 JS；手机端显示 CN/EN/JA/KR */
   .lang-switch{position:relative;flex:none;font-size:13px;z-index:60}
   .lang-switch summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;
     padding:6px 11px;border:1px solid var(--line-strong,var(--line,#e5ded3));border-radius:999px;
@@ -123,7 +123,7 @@ CSS_LEGACY_END = '@media (prefers-reduced-motion:reduce){.lang-car{transition:no
 
 
 def menu_html(lang, filename, prefix=''):
-    """prefix='' 用于根目录中文页，'../' 用于 en/ jp/ ko/ 下的生成页。"""
+    """prefix='' 用于根目录中文页，'../' 用于 en/ja/ko/ 下的生成页。"""
     rows = []
     for code in ORDER:
         href = prefix + filename if code == 'zh' else prefix + code + '/' + filename
@@ -148,7 +148,7 @@ def hreflang_for_page(filename):
     tail = '' if filename == 'index.html' else filename
     lines = []
     for code in ORDER:
-        tag = {'zh': 'zh', 'en': 'en', 'jp': 'ja', 'ko': 'ko'}[code]
+        tag = {'zh': 'zh', 'en': 'en', 'ja': 'ja', 'ko': 'ko'}[code]
         path = '' if code == 'zh' else code + '/'
         lines.append('<link rel="alternate" hreflang="%s" href="%s%s%s">'
                      % (tag, SITE, path, tail))
@@ -299,11 +299,17 @@ def inject_sources():
         src = open(path, encoding='utf-8').read()
         orig = src
         src = upgrade_css(src)
-        if 'rel="alternate" hreflang="zh"' not in src:
+        # hreflang 必须整块回流：旧版只要有 4 条就不再更新，语言目录从 jp 改 ja
+        # 后所有页面仍指向 /jp/，而校验器只比对「生成页 == 源页重建」照样全绿。
+        hreflang_block = hreflang_for_page(filename)
+        pattern = r'(?:<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?)+'
+        if re.search(pattern, src):
+            src = re.sub(pattern, hreflang_block + '\n', src, count=1)
+        else:
             m = re.search(r'(<meta name="viewport"[^>]*>\n)', src)
             if not m:
                 raise SystemExit(filename + ' 没有 viewport meta')
-            src = src[:m.end()] + hreflang_for_page(filename) + '\n' + src[m.end():]
+            src = src[:m.end()] + hreflang_block + '\n' + src[m.end():]
         menu = menu_html('zh', filename)
         if MENU_RE.search(src):
             src = MENU_RE.sub(lambda _m: menu, src, count=1)
