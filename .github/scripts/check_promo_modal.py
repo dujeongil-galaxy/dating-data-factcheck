@@ -78,6 +78,14 @@ def validate(js, html):
     # 源码里不得再出现任何冷却 / 记时间戳逻辑。
     if re.search(r"inCooldown|cooldownMs|markShown|readLastShown|storageKey", code):
         errors.append("弹窗又出现冷却逻辑（inCooldown/cooldownMs/markShown/readLastShown/storageKey）→ 刷新首页不会必弹")
+    # 2026-12-07 站长指令：取消弹窗，以后都不弹了。硬开关必须存在且落在 init() 内，
+    # 不能只写在注释里；开关名不能和冷却逻辑混用（否则等于回到会话级静音）。
+    init_fn = re.search(r"function\s+init\(\)\s*\{[\s\S]*?\n  \}", code)
+    init_body = init_fn.group(0) if init_fn else ""
+    if not re.search(r"var\s+POPUP_DISABLED\s*=\s*true\s*;", code):
+        errors.append("缺少 POPUP_DISABLED=true 硬开关 —— 弹窗还会自动弹出")
+    if not re.search(r"if\s*\(POPUP_DISABLED\)\s*return\s*;", init_body):
+        errors.append("POPUP_DISABLED 的 return 不在 init() 函数体内 —— 开关形同虚设")
     return errors
 
 
@@ -110,6 +118,11 @@ def self_test(js, html):
          lambda s, h: (s + "\nvar cooldownMs = 15 * 60 * 1000;\n", h)),
         ("脚本挂载被删",
          lambda s, h: (s, h.replace(SCRIPT_TAG, ""))),
+        ("关闭开关被删（弹窗回潮）",
+         lambda s, h: (s.replace("var POPUP_DISABLED = true;",
+                                 "var POPUP_DISABLED = false;"), h)),
+        ("init() 里的 return 被删",
+         lambda s, h: (s.replace("    if (POPUP_DISABLED) return;", ""), h)),
     ]
     caught = 0
     for name, mutate in faults:
@@ -139,7 +152,7 @@ def main():
     for e in errors:
         print("✗ %s" % e)
     if not errors:
-        print("✓ 弹窗规格：5 秒锁定 / 仅 × 可关 / 遮罩与 Esc 不关 / 推广句与指向 why-i-like-korea 的链接齐备 / 可见文案无「备注」/ 无 15 分钟冷却（刷新必弹）/ ?v=5 已挂")
+        print("✓ 弹窗规格：5 秒锁定 / 仅 × 可关 / 遮罩与 Esc 不关 / 推广句与指向 why-i-like-korea 的链接齐备 / 可见文案无「备注」/ 无 15 分钟冷却（源码留档）/ POPUP_DISABLED 硬开关在 init 内（永久不弹）/ ?v=5 已挂")
 
     print("\n--- 故障注入自检 ---")
     selftest_ok = self_test(js, html)

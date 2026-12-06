@@ -1,3 +1,10 @@
+### 2026-12-07 · 取消首页「新站公告」弹窗，以后都不弹
+
+- 站长指令：取消弹窗，以后都不弹了。`promo-modal.js` 的 `init()` 顶部加 `POPUP_DISABLED` 硬开关直接 return，刷新 / 换页 / 清缓存都不弹；5 秒锁定、× 唯一关闭、推广句等源码整段保留以便回退。
+- `.github/scripts/check_promo_modal.py` 新增两条断言（硬开关存在 + return 确实在 init 函数体内）与 2 组故障注入（开关改 false / 删 return），12→14 组全判红；原有 5 秒 / 仅 × / 无冷却 / why-i-like-korea 推广句断言不动。
+- 四语 README 顶部各加一条 2026-12-07 覆盖说明（旧规格段保留为回退参考），故障注入组数同步 12→14；中文 CHANGELOG / PITFALLS 同步。
+- 验证：`check_promo_modal.py` 14/14 注入判红、`i18n_verify.py` 489 词条 / 27/27 注入全绿；无头 Edge + CDP 实测首页 `.pm.is-open` 为 0，正文正常渲染无遮挡。截图 `D:/WorkBuddy-Cache/shots/popup-remove-dating-top.png`。
+
 ### 2026-12-04 · 友链新增 crab-pain（二次改名 one-crab-note → crab-pain）
 - 中文源 index.html 友链列表新增「螃蟹有痛觉吗？」→ https://dujeongil-galaxy.github.io/crab-pain/ ，TSV 补四语站名与描述（Do Crabs Feel Pain? / カニに痛覚はあるのか？ / 게에게 통각이 있을까?），重建 en/ja/ko 各 6 页。
 - i18n_verify 480 词条 / 26 组故障注入全判红；check_site / check_promo_modal 全绿。
