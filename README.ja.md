@@ -23,7 +23,7 @@ GitHub Pages 上でホストされている、純粋な静的 5 ページサイ�
 掲載動画：なし（代わりに《瞬间自信》の出所明示を掲載）
 
 **[`rules.html`](https://dujeongil-galaxy.github.io/dating-data-factcheck/rules.html) — 行動規範**
-直接実行できる 7 条の自衛の閾値、原文収録。
+直接実行できる 10 条の自衛の閾値、原文収録。
 掲載動画：—（旧「一些集美的抽象私信」は撤去、変更履歴を参照）
 
 **[`expectations.html`](https://dujeongil-galaxy.github.io/dating-data-factcheck/expectations.html) — 双方向の約束**

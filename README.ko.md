@@ -23,7 +23,7 @@ GitHub Pages 에 호스팅된 순수 정적 5페이지 사이트입니다. 중�
 게시된 동영상: 없음 (대신 《瞬间自信》 출처 고시를 게시)
 
 **[`rules.html`](https://dujeongil-galaxy.github.io/dating-data-factcheck/rules.html) — 행동 수칙**
-즉시 실행 가능한 7가지 자기 보호 기준을 원문 그대로 수록했습니다.
+즉시 실행 가능한 10가지 자기 보호 기준을 원문 그대로 수록했습니다.
 게시된 동영상: — (기존 「一些集美的抽象私信」은 철회, 변경 내역 참조)
 
 **[`expectations.html`](https://dujeongil-galaxy.github.io/dating-data-factcheck/expectations.html) — 상호 약속**

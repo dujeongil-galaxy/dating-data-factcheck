@@ -23,7 +23,7 @@
 挂的视频：无（改挂《瞬间自信》出处声明）
 
 **[`rules.html`](https://dujeongil-galaxy.github.io/dating-data-factcheck/rules.html) — 行动守则**
-七条可直接执行的自我保护阈值，原文收录。
+十条可直接执行的自我保护阈值，原文收录。
 挂的视频：—（原「一些集美的抽象私信」已撤，见变更记录）
 
 **[`expectations.html`](https://dujeongil-galaxy.github.io/dating-data-factcheck/expectations.html) — 双向约定**

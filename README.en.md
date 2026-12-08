@@ -23,7 +23,7 @@ Identify three types of situations, two paths to cut losses, and actionable deta
 Attached video: None (instead, a source attribution statement for *Instant Confidence*)
 
 **[`rules.html`](https://dujeongil-galaxy.github.io/dating-data-factcheck/rules.html) — Rules of Action**
-Seven directly actionable self-protection thresholds, reproduced verbatim.
+Ten directly actionable self-protection thresholds, reproduced verbatim.
 Attached video: — (the former "Some Sisters' Abstract DMs" has been removed; see Changelog)
 
 **[`expectations.html`](https://dujeongil-galaxy.github.io/dating-data-factcheck/expectations.html) — Mutual Expectations**
