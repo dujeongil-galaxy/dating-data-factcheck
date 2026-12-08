@@ -1,3 +1,15 @@
+### 2026-12-08 · `3d5c092` · 行动守则新增第8-10条、打「新增」标注，全站最后更新日期统一
+
+- 站长确认把「家庭边界与独立性」的三条增量纳入《行动守则》，按行为判据写、非家庭出身筛选：第8条看决策权在谁手里、第9条家庭矛盾成本是否转嫁（收紧版：自愿合理帮家人不算问题，警惕持续或强制转嫁）、第10条独立不等于断亲。四语 `rules.html` 各插入三条，条数文案 7→10（eyebrow / lede / 计数 / meta description 三处）。
+- **四语站流程**：中文源页是唯一真相，四语页由 `scripts/i18n_build.py` 从中文源页 + `scripts/i18n-data.tsv` 生成。新增文本必须登记进 TSV 再重建，手改四语 HTML 会被 `i18n_verify.py` 判红。本次共补 10 条映射，重建 18 页。
+- 第3条 `xxn` → 「小仙女（贬义）」；第7条贴吧名加括注「ml 指 Master Love」防误读（核实吧名原名带 ml，ML = Master Love，非笔误）。均中文源页 → TSV → 重建 → 校验。
+- 第8/9/10条标题各加「新增」胶囊标注：中文源页 `<style>` 加 `.rule .new`，TSV 登记「新增」→ New / 新規 / 신규，build 时 CSS 整块随模板带入四语。
+- 全站「最后更新 2026-11-07」→ 2026-12-08（5 页页脚 + 推荐页首屏，四语 24 处）。**按「key 含最后更新」精确定位**，TSV 第449行「按站长 2026-11-07 的更正」是历史事实、README changelog 也是历史，均未动。
+- 四语 README 第26行守则条数 7→10（历史 changelog 里的「七条守则本身完好」是当时事实，不动）。
+- **补 CI 漏洞**：`.github/workflows/readme-check.yml` 的构建同步门禁原写 `git diff --exit-code -- en jp ko`，`jp` 早在 2026-12-06 已全面改 `ja`，等于 ja 目录从没被这道门禁检查过；改为 `en ja ko`。
+- **补 pre-push 钩子**：README 声称本机已装 `.git/hooks/pre-push`，但 `.git/hooks` 不随 clone 过来，本地克隆实际没有。补装钩子跑 6 项全量校验 + 构建同步比对；CI 的「相对 HEAD 零 diff」在含未提交改动的工作区会永远判红，改为比对 build 前后 en/ja/ko 工作区快照。故障注入（改坏 en/rules.html）拒推、还原全绿。
+- 验证：`i18n_verify.py` 500 词条 / 27 组注入全绿，`check_site` / `check_promo_modal` / `check_readme` / `verify-readme-i18n` / `verify-friend-cards` 全部通过；推送前钩子全绿。
+
 ### 2026-12-07 · 取消首页「新站公告」弹窗，以后都不弹
 
 - 站长指令：取消弹窗，以后都不弹了。`promo-modal.js` 的 `init()` 顶部加 `POPUP_DISABLED` 硬开关直接 return，刷新 / 换页 / 清缓存都不弹；5 秒锁定、× 唯一关闭、推广句等源码整段保留以便回退。
