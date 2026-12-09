@@ -76,6 +76,10 @@ The home page retains only the "Other versions of the same claim" list (`.varian
 
 **Machine enforcement for the popup**: `.github/scripts/check_promo_modal.py` checks item by item the 5-second constant, the × binding, that the overlay/Esc must not be bound to close, the verbatim promotional sentence (reverse assertion: if the visible text after stripping comments contains "note," it is flagged red), the link pointing to `why-i-like-korea` (href + text, with regression to the old domain flagged red separately), the time-up prompt, no remaining cooldown logic, the `?v=5` attachment in `index.html`, and has **14 sets** of built-in fault-injection self-checks (each run verifies that the validator itself can catch regressions). The checker is attached to the "Site Check" workflow, and `*.js` is also in the push trigger paths. Changing `LOCK_MS`, the cache number, the promotional sentence, or the third site's link requires updating the assertions and checker constants accordingly.
 
+**Home "Reading Warning" popup and its secondary popup (site owner instruction 2026-12-09).** On Chinese home pages, the "Reading Warning" popup appears 0.6 s after load, with its notice reproduced verbatim—no softening. Close it with × / "I have read it, continue" / overlay / Esc; only Chinese pages show it. At the end of the notice body there is a **hyperlink** (an `<a>`, not a button) "Appendix: Can an ordinary entertainment performance make some people this sensitive?" Clicking it opens a **centered secondary popup** with the full article (the Chongqing Happy Valley JK-uniform dance performance and the gender debate in the comments), including the original video link. **The full text is reproduced verbatim from the site owner, including the phrase about "stupid conditioned reflex"—no rewriting, no softening.** The secondary popup has z-index 1200 above the first level's 1100; × / "Close" / overlay / Esc all close it, and Esc closes only the top layer. **No standalone HTML page**—DOM and styles are injected entirely by `notice-modal.js`. All four home pages mount the script, but only `zh` actually displays it.
+
+**Machine enforcement for the secondary popup**: `.github/scripts/check_notice_appendix.py` checks that the trigger is an `<a>` (not a button), that onclick really calls `openAppendix()`, that the secondary popup is centered with z-index 1200, that all four close paths work, that Esc closes only the top layer, that the verbatim anchors (including the unsanitized phrase) are present, that the video link has `noopener`, and that `?v=2` is mounted, with **12 sets** of fault-injection self-checks. The checker is attached to the "Site Check" workflow; changing the copy or cache number requires updating the assertions.
+
 **Four-language rules (site owner instruction on 2026-11-16, long-term valid).** The six Chinese pages (`index / anti-scam / rules / expectations / picks / 404`) are the **sole source of copy**; `scripts/i18n-data.tsv` is the 465-entry dictionary of "Chinese original → en/ja/ko"; `scripts/i18n_build.py` generates 6 pages each in `en/`, `ja/`, and `ko/`, for **18 complete independent HTML pages** in total. Generated pages are readable with JS off, URLs can be shared individually, there are zero external dependencies, and **no online machine translation service is used**. To change copy, only modify the Chinese source page + dictionary, then run `--inject` and the build in order; **manual edits to any file in `en/`, `ja/`, or `ko/` are forbidden**, and CI will rebuild and push the changes back with `git diff --exit-code`.
 
 **The language menu is a separate click-to-expand control**: `<details class="lang-switch">` is pure CSS with zero JS. In the collapsed state on desktop it shows the full names `中文 / English / 日本語 / 한국어`; **the mobile version (≤640px) must show `CN / EN / JP / KR`**. The long names are visually hidden on mobile with `clip:rect(0,0,0,0)` but retained for screen readers, and **must not be changed to `display:none`** (screen readers would lose the language names). The current language is highlighted with `is-current` and carries `aria-current="page"`; the four-language link order is fixed as `zh → en → jp → ko`. The generated pages' `html lang`, `canonical`, `og:url`, and `og:locale` are all localized per that language, and all on-site resources and links carry `../`.
@@ -434,3 +438,24 @@ In reverse chronological order, including items that were done wrong and then fi
 - 8 diagnostic `.txt` files were committed and made public by `git add -A` because they were written inside the site directory; they have been deleted and `.gitignore` was added.
 - Once, a script slice whose start point was after its end point caused `str.replace('', x, 1)` to insert CSS before `<!DOCTYPE html>` (which would cause quirks mode and garbled text at the top); it was located and 1149 stray characters were removed.
 - The validation script gave false results twice: one regex only captured text immediately following tags with classes, missing nested child elements, reporting a false clean of "0 risks"; another version stored tuples on the stack but compared them with strings, causing all closing tags to be falsely reported as mismatched. Both were fixed, and conclusions were changed to be rechecked by structure, bytes, and rule text verbatim.
+
+<!-- FLN:START -->
+## Friend Links
+
+Other projects on the same account, each with its own content — take what interests you:
+
+- [12321 Complaint Guide](https://dujeongil-galaxy.github.io/12321-complaint-guide/)
+- [Git and GitHub Chinese Tutorial](https://github.com/dujeongil-galaxy/git-github-tutorial)
+- [Tunnel Fire Escape Simulation](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)
+- [After the Internet-Addiction Camps](https://dujeongil-galaxy.github.io/internet-addiction-camps/)
+- [Tunnel Fire Escape Guide](https://dujeongil-galaxy.github.io/tunnel-fire-escape/)
+- [Q Pet Game Collection](https://qpetlover.cn/QPetGamesWeb/)
+- [Five Investment Formulas](https://github.com/dujeongil-galaxy/investment-formulas)
+- [Two Serious Incident Records](https://dujeongil-galaxy.github.io/jp-attacks/)
+- [Notes on Observing Pain](https://dujeongil-galaxy.github.io/crab-pain/)
+- [A Reason for Liking Korea](https://dujeongil-galaxy.github.io/why-i-like-korea/)
+- [ShuangxiuGo - Company Weekend Rating](https://dujeongil-galaxy.github.io/shuangxiugou/)
+- [Chengdu Metro 16 Years](https://dujeongil-galaxy.github.io/chengdu-metro-16-years/)
+- [Car ETC and NOA Fee Comparison](https://dujeongil-galaxy.github.io/etc-fee-comparison/)
+- [Site Home](https://dujeongil-galaxy.github.io/)
+- [Putian Hospital List](https://dujeongil-galaxy.github.io/putian-hospital-list/)

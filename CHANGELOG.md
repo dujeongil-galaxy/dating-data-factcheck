@@ -1,3 +1,12 @@
+### 2026-12-09 · `待回填` · 阅读警告弹窗加二级弹窗（超链接触发，居中显示重庆欢乐谷文章）
+
+- 站长指令：在「阅读警告」弹窗里放一个**超链接**（不是按钮），点击弹出**二级弹窗居中显示**「一场普通的娱乐表演，也能让某些人如此敏感？」全文；不做独立 HTML 页面。
+- `notice-modal.js`：正文末尾加 `<a>`「附：一场普通的娱乐表演，也能让某些人如此敏感？」；新增 `buildAppendix()` / `openAppendix()` / `closeAppendix()`，二级弹窗 z-index 1200（高于一级 1100）、`align-items/justify-content:center` 居中，× /「关闭」/ 点遮罩 / Esc 均可关，Esc 只关最上层、不连带关一级。全文按站长原文照贴，含「傻逼式的条件反射」原话，不改写、不缓和；原视频链接 target=_blank + noopener。
+- 缓存号 `?v=1` → `?v=2`（四语首页由 `i18n_build.py` 重建同步）；脚本仍只作用于 `zh` 页。
+- 顺手修基线：远端 `34cefa4` 的友链提交漏补 TSV 译文，`i18n_build.py` 重建会报 15 条未翻译、CI 长期红。补齐 15 条友链/导航译文，重建 18 页；四语 README 补友链章节与二级弹窗说明，四语 README 结构计数对齐（22 章节 / 35 URL）。
+- 机器强制：新增 `.github/scripts/check_notice_appendix.py`（超链接非按钮、onclick 真调用、居中+z-index、四个关闭入口、Esc 只关上层、原文锚点含那句脏话、视频链接、无独立 HTML、`?v=2`），**12 组故障注入全判红**；挂进「站点检查」workflow。
+- 验证：README / check_site / check_promo_modal / check_notice_appendix / i18n_verify（27/27 注入）/ 重建零 diff / README i18n / friend-cards 全绿；无头 Edge + CDP 实测——超链接是 `<A>`、二级弹窗 z-index 1200 且中心与视口中心精确重合、17 段正文含原文那句、视频链接正确、Esc 只关二级不关一级；截图 `D:/WorkBuddy-Cache/shots/factcheck-appendix.png` 肉眼验收。
+
 ### 2026-12-08 · `5a2bbb8` · 阅读警告公告第一处结尾措辞调整
 
 - 站长要求：公告第一处结尾「那么傻逼，建议你早点滚出去。」改为「那你可以滚了。」。第二处「那么傻逼，滚。这里没有义务接待你。」未提及，按原文保留。

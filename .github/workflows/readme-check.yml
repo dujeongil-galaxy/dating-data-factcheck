@@ -42,6 +42,9 @@ jobs:
       - name: 检查新站公告弹窗（5 秒锁定 / 仅 × 可关 / 故障注入自检）
         run: python .github/scripts/check_promo_modal.py
 
+      - name: 检查阅读警告二级弹窗（超链接 / 居中全文 / 原文照贴 / 故障注入自检）
+        run: python .github/scripts/check_notice_appendix.py
+
       - name: 检查中英日韩四语（字典 / 18 张生成页 / 语言菜单 / 故障注入自检）
         run: python scripts/i18n_verify.py
 

@@ -84,6 +84,10 @@ GitHub Pages 에 호스팅된 순수 정적 5페이지 사이트입니다. 중�
 
 **4개 언어의 기계적 강제(스크립트 + 단언 + CI 3계층, 어느 하나도 빠질 수 없음)**: `scripts/i18n_verify.py` 가 사전, 여섯 장의 원본 페이지 CSS / hreflang / 메뉴, 18장의 생성 페이지와 `build_page()` 의 바이트 단위 일치, SEO 메타데이터 현지화, `../` 경로, 메뉴 순서와 강조, 중국어 원문 잔존, 스크립트 블록 내 중국어 문자열을 확인합니다. 또한 **25개 그룹의 표적 장애 주입**을 수행합니다. 각 그룹은 「원본 페이지와 동기화되지 않음」으로 넘어가지 않고 자기 단언의 오류를 반드시 트리거해야 합니다. `--inject` 의 멱등성과 생성기가 원본 페이지에 canonical 이 없을 때 9개의 현지화 head 태그를 자동으로 보충하는 것도 검증합니다. CI 에는 두 단계를 겁니다. `python scripts/i18n_verify.py` 와 「재빌드 후 `git diff --exit-code -- en jp ko`」입니다. push 트리거 경로에는 4개 언어 디렉터리, 사전, 빌더, 검증기가 포함됩니다. `.gitattributes` 는 줄바꿈을 LF 로 고정해 Windows 의 `core.autocrlf` 가 Ubuntu CI 에서 페이지 전체를 거짓 실패로 판정하는 것을 막습니다.
 
+**홈페이지 「읽기 경고」 팝업과 2차 팝업(2026-12-09 사이트 운영자 지시).** 중국어 홈페이지에서는 로드 0.6초 후에 「읽기 경고」 팝업이 뜨며, 공지는 원문 그대로 게시하고 표현을 완화하지 않습니다. × /「읽었습니다, 계속」/ 배경 클릭 / Esc 로 닫을 수 있고, 중국어 페이지에서만 표시됩니다. 본문 끝에 **하이퍼링크**( `<a>`, 버튼이 아님 )「부록: 평범한 오락 공연이 이렇게 민감하게 만들 수 있을까?」가 있습니다. 클릭하면 **중앙에 2차 팝업**이 열려 해당 글 전문(충칭 해피밸리 JK 제복 댄스 공연과 댓글의 성별 논쟁)이 원본 동영상 링크와 함께 표시됩니다. **전문은 사이트 운영자의 원문 그대로이며, 「바보 같은 조건 반사」라는 표현도 수정하거나 완화하지 않습니다.** 2차 팝업의 z-index 는 1200(1차는 1100)이고, × /「닫기」/ 배경 클릭 / Esc 로 닫히며, Esc 는 최상위만 닫습니다. **독립 HTML 페이지는 만들지 않습니다.** DOM 과 스타일은 모두 `notice-modal.js` 가 주입합니다. 4개 언어 홈페이지 모두 스크립트를 마운트하지만 실제 표시는 `zh` 페이지만 합니다.
+
+**2차 팝업의 기계적 강제**: `.github/scripts/check_notice_appendix.py` 가 트리거가 `<a>` 인지(버튼 아님), onclick 이 `openAppendix()` 를 실제 호출하는지, 2차 팝업이 중앙 배치이고 z-index 1200 인지, 4가지 닫기 경로, Esc 가 최상위만 닫는지, 원문 앵커(완화되지 않은 표현 포함), 동영상 링크의 `noopener`, `?v=2` 마운트를 확인하며, **12그룹**의 장애 주입 셀프체크를 내장합니다. 체커는 「사이트 검사」워크플로에 연결되어 있고, 문구나 캐시 번호를 바꾸면 어서션도 함께 갱신해야 합니다.
+
 ## 구조
 
 ```
@@ -434,3 +438,24 @@ Actions → README 검사 → 오른쪽 **Run workflow** → 브랜치 `main` �
 - 진단용 `.txt` 8개가 사이트 디렉터리 안에 있어 `git add -A` 로 함께 커밋되어 공개 게시됐습니다. 삭제하고 `.gitignore` 에 추가했습니다.
 - 한 번 스크립트 슬라이스 시작점이 끝점보다 뒤에 있어 `str.replace('', x, 1)` 이 CSS 를 `<!DOCTYPE html>` 앞에 삽입했습니다(괴이 모드와 상단 깨짐 유발). 위치를 찾아내 잡문자 1149개를 제거했습니다.
 - 검증 스크립트가 두 번 거짓 결과를 냈습니다. 정규식이 class 가 붙은 태그 바로 뒤의 글자만 잡고 중첩 자식 요소를 놓쳐 「위험 0건」이라고 깨끗하다고 보고했고, 다른 버전은 스택에 튜플을 넣고 문자열과 비교해 모든 닫는 태그를 불일치로 오탐했습니다. 모두 수정하고, 결론은 구조·바이트·규칙 원문대로 재확인하도록 바꿨습니다.
+
+<!-- FLN:START -->
+## 친구 링크
+
+같은 계정의 다른 프로젝트입니다. 내용은 각각 독립적이며 관심 있는 것을 골라 보세요:
+
+- [12321 괴롭힘 전화 신고 가이드](https://dujeongil-galaxy.github.io/12321-complaint-guide/)
+- [Git 및 GitHub 중국어 튜토리얼](https://github.com/dujeongil-galaxy/git-github-tutorial)
+- [터널 화재 대피 시뮬레이션](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)
+- [넷중독 학교 이후](https://dujeongil-galaxy.github.io/internet-addiction-camps/)
+- [터널 화재 대피 가이드](https://dujeongil-galaxy.github.io/tunnel-fire-escape/)
+- [Q 펫 게임 모음](https://qpetlover.cn/QPetGamesWeb/)
+- [투자 재테크 다섯 공식](https://github.com/dujeongil-galaxy/investment-formulas)
+- [두 건의 중대 사건 기록](https://dujeongil-galaxy.github.io/jp-attacks/)
+- [통증 관찰 노트](https://dujeongil-galaxy.github.io/crab-pain/)
+- [한국을 좋아하는 이유](https://dujeongil-galaxy.github.io/why-i-like-korea/)
+- [쌍휴구 · 기업 주 5일제 평가](https://dujeongil-galaxy.github.io/shuangxiugou/)
+- [청두 지하철 16년](https://dujeongil-galaxy.github.io/chengdu-metro-16-years/)
+- [차량 ETC 및 NOA 요금 비교](https://dujeongil-galaxy.github.io/etc-fee-comparison/)
+- [사이트 홈](https://dujeongil-galaxy.github.io/)
+- [푸티엔계 병원 목록](https://dujeongil-galaxy.github.io/putian-hospital-list/)

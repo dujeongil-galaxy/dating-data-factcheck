@@ -84,6 +84,10 @@ GitHub Pages 上でホストされている、純粋な静的 5 ページサイ�
 
 **4言語の機械強制（スクリプト + アサーション + CI の 3 層、いずれも不可欠）**：`scripts/i18n_verify.py` が辞書、6 枚のソースページの CSS / hreflang / メニュー、18 枚の生成ページと `build_page()` のバイト単位の一致、SEO メタデータのローカライズ、`../` パス、メニュー順とハイライト、中国語原文の残存、スクリプトブロック内の中国語文字列を照合します。さらに **25 組の的を絞った故障注入**——各組は「ソースページとの未同期」に救われるのではなく、自分自身のアサーションのエラーを発生させなければなりません；さらに `--inject` の冪等性と、ジェネレーターがソースページに canonical がない場合に 9 個のローカライズ head タグを自動補完することも検証します。CI には 2 ステップを組み込み：`python scripts/i18n_verify.py` と「再構築後の `git diff --exit-code -- en jp ko`」；push トリガーには 4 つの言語ディレクトリ、辞書、ビルダー、検証器が含まれます。`.gitattributes` が改行を LF にロックし、Windows の `core.autocrlf` が Ubuntu CI でページ全体を誤って赤くするのを防ぎます。
 
+**ホームページの「読む前に警告」ポップアップと二次ポップアップ（2026-12-09 サイト主指示）。** 中国語ホームページでは読み込み 0.6 秒後に「読む前に警告」ポップアップが表示され、公告は原文どおり掲載され、表現を柔和化しません。× /「読んだ、続ける」/ 背景クリック / Esc で閉じられ、中国語ページのみ表示されます。本文末尾に**ハイパーリンク**（`<a>`、ボタンではありません）「付録：普通の娯楽演技が、なぜここまで敏感に反応させるのか？」があります。クリックすると**中央に二次ポップアップ**が開き、当該記事全文（重慶ハッピーバレーの JK 制服ダンス表演とコメント欄のジェンダー議論）が元動画リンク付きで表示されます。**全文はサイト主の原文どおりで、「馬鹿みたいな条件反射」という表現も改変・緩和しません。**二次ポップアップは z-index 1200（一次は 1100）で、× /「閉じる」/ 背景クリック / Esc で閉じられ、Esc は最上位だけを閉じます。**独立した HTML ページは作りません**。DOM とスタイルはすべて `notice-modal.js` が注入します。4言語すべてのホームページがスクリプトを読み込みますが、実際に表示するのは `zh` ページだけです。
+
+**二次ポップアップの機械的強制**：`.github/scripts/check_notice_appendix.py` が、トリガーが `<a>` であること（ボタンではない）、onclick が `openAppendix()` を実際に呼ぶこと、二次ポップアップが中央配置で z-index 1200 であること、4つの閉じる経路、Esc が最上位だけを閉じること、原文アンカー（緩和されていない表現を含む）、動画リンクの `noopener`、`?v=2` のマウントを確認し、**12 組**の故障注入セルフチェックを内蔵します。チェッカーは「サイトチェック」ワークフローに接続されており、文案やキャッシュ番号を変える場合はアサーションも更新してください。
+
 ## 構造
 
 ```
@@ -434,3 +438,24 @@ Actions → README 检查 → 右側の **Run workflow** → ブランチで `ma
 - 診断用の 8 個の `.txt` がサイトディレクトリ内に書かれていたため `git add -A` でまとめてコミットされ公開されていた。削除し `.gitignore` を追加。
 - 一度、スクリプトのスライス開始点が終了点より後になり、`str.replace('', x, 1)` が CSS を `<!DOCTYPE html>` の前に挿入してしまった（Quirks モードと上部の文字化けを招く）。場所を特定し、1149 個の雑散文字を削除。
 - 検証スクリプトが 2 度、偽の結果を出した：正規表現が class 付きタグの直後の文字だけを掴み、入れ子の子要素を漏らして「リスク 0 件」と偽のクリーンを報告；別のバージョンはスタック内でタプルを文字列と比較し、すべての閉じタグを不一致と誤報告。両方とも修正し、結論は構造・バイト・ルール原文で再照合する方式に変更。
+
+<!-- FLN:START -->
+## 友リンク
+
+同じアカウントの他のプロジェクト。内容はそれぞれ独立しています。興味のあるものをどうぞ：
+
+- [12321 迷惑電話苦情ガイド](https://dujeongil-galaxy.github.io/12321-complaint-guide/)
+- [Git と GitHub 中国語チュートリアル](https://github.com/dujeongil-galaxy/git-github-tutorial)
+- [トンネル火災逃生シミュレーション](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)
+- [ネット依存矯正施設のその後](https://dujeongil-galaxy.github.io/internet-addiction-camps/)
+- [トンネル火災逃生ガイド](https://dujeongil-galaxy.github.io/tunnel-fire-escape/)
+- [Q ペットゲームコレクション](https://qpetlover.cn/QPetGamesWeb/)
+- [投資理财の5つの公式](https://github.com/dujeongil-galaxy/investment-formulas)
+- [二つの悪質事件記録](https://dujeongil-galaxy.github.io/jp-attacks/)
+- [痛みの観察ノート](https://dujeongil-galaxy.github.io/crab-pain/)
+- [韓国が好きな理由](https://dujeongil-galaxy.github.io/why-i-like-korea/)
+- [双休購 · 企業の週休二日評価](https://dujeongil-galaxy.github.io/shuangxiugou/)
+- [成都地下鉄16年](https://dujeongil-galaxy.github.io/chengdu-metro-16-years/)
+- [車載 ETC と NOA 料金比較](https://dujeongil-galaxy.github.io/etc-fee-comparison/)
+- [サイトホーム](https://dujeongil-galaxy.github.io/)
+- [莆田系病院リスト](https://dujeongil-galaxy.github.io/putian-hospital-list/)
