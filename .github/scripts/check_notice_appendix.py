@@ -16,7 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 JS_PATH = os.path.join(ROOT, "notice-modal.js")
 INDEX_PATH = os.path.join(ROOT, "index.html")
 
-SCRIPT_TAG = '<script defer src="./notice-modal.js?v=2"></script>'
+SCRIPT_TAG = '<script defer src="./notice-modal.js?v=3"></script>'
 LINK_TEXT = '附：一场普通的娱乐表演，也能让某些人如此敏感？'
 TITLE = '一场普通的娱乐表演，也能让某些人如此敏感？'
 VIDEO_URL = 'https://v.douyin.com/7QK7hQ_WcqU/'
@@ -28,6 +28,11 @@ ANCHORS = [
     '点赞最高的一条评论是：「……重庆欢乐谷你没事吧……」',
     '你为什么不让男的去跳？',
     '难道只要画面里出现了女性，就必须先完成一次男女代表人数核算，才能被允许正常展示？',
+    # 站长 2026-12-09 追加：恶心 / 未成年人保护那段，四段原文都要在。
+    '更有意思的是，评论区里还有人表示：「这种感觉很恶心呀，去游乐园的一般都是小孩子，这种东西真的合适吗？」旁边还配上了一个手绘表情包。',
+    '我倒是想问问，究竟是什么让一场正常的女性舞蹈表演变成了你口中的「恶心」？是舞蹈动作有问题，还是服装有什么不妥？如果有，请具体指出来。',
+    '游乐园有未成年人，不代表所有面向游客的娱乐表演都必须按照某些人的个人审美标准进行筛选。更不能因为自己看着不顺眼，就直接把一场正常表演包装成不适合未成年人观看的东西。',
+    '未成年人保护当然值得重视，但它不是万能的道德大棒。拿不出具体问题，只会用「恶心」「不合适」这样的情绪化评价给别人定性，这不是认真讨论未成年人保护，而是在给自己的个人厌恶寻找一块道德遮羞布。',
     '男女平等不是要求所有活动都必须男女对半，更不是要求每一种娱乐形式都必须按照某些人的性别立场重新设计。',
     '我不反对女性表达观点，也不反对女性批评男性。问题在于，表达观点不代表可以不讲逻辑，拥有立场也不代表立场天然正确。',
     RAW_LINE,
@@ -109,9 +114,9 @@ def validate(js, html):
     if os.path.exists(os.path.join(ROOT, "appendix.html")):
         errors.append("出现了独立 appendix.html —— 站长要求不做独立页面")
 
-    # 脚本挂载缓存号（四语由 build 同步，中文源页必须 ?v=2）。
+    # 脚本挂载缓存号（四语由 build 同步，中文源页必须 ?v=3）。
     if SCRIPT_TAG not in html:
-        errors.append("index.html 没有挂载 notice-modal.js?v=2")
+        errors.append("index.html 没有挂载 notice-modal.js?v=3")
 
     return errors
 
@@ -132,7 +137,9 @@ def self_test(js, html):
         ("Esc 连带关掉一级", lambda s, h: (s.replace("if (appendix && appendix.classList.contains('is-open')) { closeAppendix(); return; }", ""), h)),
         ("原文那句脏话被缓和", lambda s, h: (s.replace(RAW_LINE, "说得难听一点：这不是独立思考，这是机械的条件反射。"), h)),
         ("原视频链接被删", lambda s, h: (s.replace(VIDEO_URL, "https://example.com/wrong"), h)),
-        ("缓存号回退到 v1", lambda s, h: (s, h.replace("notice-modal.js?v=2", "notice-modal.js?v=1"))),
+        ("缓存号回退到 v2", lambda s, h: (s, h.replace("notice-modal.js?v=3", "notice-modal.js?v=2"))),
+        ("新增的恶心/未成年人段被删", lambda s, h: (s.replace("        '未成年人保护当然值得重视，但它不是万能的道德大棒。拿不出具体问题，只会用「恶心」「不合适」这样的情绪化评价给别人定性，这不是认真讨论未成年人保护，而是在给自己的个人厌恶寻找一块道德遮羞布。',\n", ""), h)),
+        ("新增段落的原文被缓和", lambda s, h: (s.replace("道德遮羞布", "个人情绪表达"), h)),
     ]
     caught = 0
     for name, mutate in faults:
@@ -162,7 +169,7 @@ def main():
     for e in errors:
         print("✗ %s" % e)
     if not errors:
-        print("✓ 二级弹窗规格：<a> 超链接（非按钮）/ 点击弹出居中二级弹窗 / 四个关闭入口 / Esc 只关最上层 / 全文按原文照贴 / 原视频链接 / 无独立 HTML / ?v=2 已挂")
+        print("✓ 二级弹窗规格：<a> 超链接（非按钮）/ 点击弹出居中二级弹窗 / 四个关闭入口 / Esc 只关最上层 / 全文按原文照贴（含新增段落）/ 原视频链接 / 无独立 HTML / ?v=3 已挂")
 
     print("\n--- 故障注入自检 ---")
     selftest_ok = self_test(js, html)
