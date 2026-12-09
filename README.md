@@ -434,3 +434,26 @@ Actions → README 检查 → 右侧 **Run workflow** → 分支选 `main` → *
 - 8 个诊断用 `.txt` 因写在站点目录内被 `git add -A` 一并提交并公开上线，已删除并加 `.gitignore`。
 - 一次脚本切片起点在终点之后使 `str.replace('', x, 1)` 把 CSS 插到 `<!DOCTYPE html>` 之前（会导致怪异模式与顶部乱码），已定位并清除 1149 个杂散字符。
 - 校验脚本两次给出假结果：正则只抓带 class 标签后紧跟的文字，漏掉嵌套子元素，报出「0 项风险」的假干净；另一版栈内存元组却与字符串比较，导致所有闭合标签误报不匹配。均已修正，结论改为按结构、字节与规则原文复核。
+
+<!-- FLN:START -->
+## 友链
+
+同一账号下的其他项目，内容各自独立，按兴趣自取：
+
+- [12321 投诉骚扰电话指南](https://dujeongil-galaxy.github.io/12321-complaint-guide/)
+- [Git 与 GitHub 中文教程](https://github.com/dujeongil-galaxy/git-github-tutorial)
+- [隧道火灾逃生模拟](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)
+- [戒网瘾学校之后](https://dujeongil-galaxy.github.io/internet-addiction-camps/)
+- [隧道火灾逃生指南](https://dujeongil-galaxy.github.io/tunnel-fire-escape/)
+- [Q 宠游戏收藏](https://qpetlover.cn/QPetGamesWeb/)
+- [投资理财五个公式](https://github.com/dujeongil-galaxy/investment-formulas)
+- [两起恶性事件记录](https://dujeongil-galaxy.github.io/jp-attacks/)
+- [关于疼痛的观察笔记](https://dujeongil-galaxy.github.io/crab-pain/)
+- [哈韩的一个理由](https://dujeongil-galaxy.github.io/why-i-like-korea/)
+- [双休购 · 查公司双休评级](https://dujeongil-galaxy.github.io/shuangxiugou/)
+- [成都地铁 16 年](https://dujeongil-galaxy.github.io/chengdu-metro-16-years/)
+- [车载 ETC 与 NOA 收费对比](https://dujeongil-galaxy.github.io/etc-fee-comparison/)
+- [站点首页](https://dujeongil-galaxy.github.io/)
+- [莆田系医院名单](https://dujeongil-galaxy.github.io/putian-hospital-list/)
+
+<!-- FLN:END -->
