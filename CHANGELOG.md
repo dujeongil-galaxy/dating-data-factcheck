@@ -169,3 +169,8 @@ padding `13px→6px`、nav gap `4px→2px`、容器 `940→970px` 把合计压�
 ## 上一批
 
 `82f1682` `fix(modal): 那行改成推广第三个站，不再写「备注这是」` — 详见 `README.md` 变更记录 2026-11-13 条。
+
+## 2026-12-10 · 修复 CI 爆红（站点检查 #61）
+
+- 根因：新增友链卡片到 `scripts/i18n-data.tsv` 后未重跑 `i18n_build.py`，英文生成的 5 张页与字典不同步（`&` 未转义为 `&amp;`），i18n_verify 判红。
+- 修复：重跑 `python scripts/i18n_build.py` 生成 5 张 en 页；本地复现并跑通 CI 全部检查步骤（check_readme / check_site / check_promo_modal / check_notice_appendix / i18n_verify / build diff）。
