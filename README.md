@@ -449,7 +449,6 @@ Actions → README 检查 → 右侧 **Run workflow** → 分支选 `main` → *
 - [隧道火灾逃生模拟](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)
 - [戒网瘾学校之后](https://dujeongil-galaxy.github.io/internet-addiction-camps/)
 - [隧道火灾逃生指南](https://dujeongil-galaxy.github.io/tunnel-fire-escape/)
-- [Q 宠游戏收藏](https://qpetlover.cn/QPetGamesWeb/)
 - [投资理财五个公式](https://github.com/dujeongil-galaxy/investment-formulas)
 - [两起恶性事件记录](https://dujeongil-galaxy.github.io/jp-attacks/)
 - [关于疼痛的观察笔记](https://dujeongil-galaxy.github.io/crab-pain/)

@@ -449,7 +449,6 @@ Other projects on the same account, each with its own content — take what inte
 - [Tunnel Fire Escape Simulation](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)
 - [After the Internet-Addiction Camps](https://dujeongil-galaxy.github.io/internet-addiction-camps/)
 - [Tunnel Fire Escape Guide](https://dujeongil-galaxy.github.io/tunnel-fire-escape/)
-- [Q Pet Game Collection](https://qpetlover.cn/QPetGamesWeb/)
 - [Five Investment Formulas](https://github.com/dujeongil-galaxy/investment-formulas)
 - [Two Serious Incident Records](https://dujeongil-galaxy.github.io/jp-attacks/)
 - [Notes on Observing Pain](https://dujeongil-galaxy.github.io/crab-pain/)

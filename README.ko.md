@@ -449,7 +449,6 @@ Actions → README 검사 → 오른쪽 **Run workflow** → 브랜치 `main` �
 - [터널 화재 대피 시뮬레이션](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)
 - [넷중독 학교 이후](https://dujeongil-galaxy.github.io/internet-addiction-camps/)
 - [터널 화재 대피 가이드](https://dujeongil-galaxy.github.io/tunnel-fire-escape/)
-- [Q 펫 게임 모음](https://qpetlover.cn/QPetGamesWeb/)
 - [투자 재테크 다섯 공식](https://github.com/dujeongil-galaxy/investment-formulas)
 - [두 건의 중대 사건 기록](https://dujeongil-galaxy.github.io/jp-attacks/)
 - [통증 관찰 노트](https://dujeongil-galaxy.github.io/crab-pain/)

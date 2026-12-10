@@ -449,7 +449,6 @@ Actions → README 检查 → 右側の **Run workflow** → ブランチで `ma
 - [トンネル火災逃生シミュレーション](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)
 - [ネット依存矯正施設のその後](https://dujeongil-galaxy.github.io/internet-addiction-camps/)
 - [トンネル火災逃生ガイド](https://dujeongil-galaxy.github.io/tunnel-fire-escape/)
-- [Q ペットゲームコレクション](https://qpetlover.cn/QPetGamesWeb/)
 - [投資理财の5つの公式](https://github.com/dujeongil-galaxy/investment-formulas)
 - [二つの悪質事件記録](https://dujeongil-galaxy.github.io/jp-attacks/)
 - [痛みの観察ノート](https://dujeongil-galaxy.github.io/crab-pain/)
