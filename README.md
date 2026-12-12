@@ -179,5 +179,6 @@ Settings → Pages → Source 选 `Deploy from a branch`，分支 `main`、目�
 - [车载 ETC 与 NOA 收费对比](https://dujeongil-galaxy.github.io/etc-fee-comparison/)
 - [站点首页](https://dujeongil-galaxy.github.io/)
 - [莆田系医院名单](https://dujeongil-galaxy.github.io/putian-hospital-list/)
+- [手机被偷了应急清单](https://dujeongil-galaxy.github.io/phone-stolen-emergency-guide/)
 
 <!-- FLN:END -->
