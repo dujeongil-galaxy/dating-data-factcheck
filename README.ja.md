@@ -180,3 +180,4 @@ Settings → Pages → Source で `Deploy from a branch` を選択、ブラン�
 - [車載 ETC と NOA 料金比較](https://dujeongil-galaxy.github.io/etc-fee-comparison/)
 - [サイトホーム](https://dujeongil-galaxy.github.io/)
 - [莆田系病院リスト](https://dujeongil-galaxy.github.io/putian-hospital-list/)
+- [スマホ紛失・盗難の緊急ガイド](https://dujeongil-galaxy.github.io/phone-stolen-emergency-guide/)

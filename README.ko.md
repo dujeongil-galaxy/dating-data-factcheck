@@ -180,3 +180,4 @@ Settings → Pages → Source 에서 `Deploy from a branch` 를 선택하고, �
 - [차량 ETC 및 NOA 요금 비교](https://dujeongil-galaxy.github.io/etc-fee-comparison/)
 - [사이트 홈](https://dujeongil-galaxy.github.io/)
 - [푸티엔계 병원 목록](https://dujeongil-galaxy.github.io/putian-hospital-list/)
+- [휴대폰 도난 비상 대응 요령](https://dujeongil-galaxy.github.io/phone-stolen-emergency-guide/)
