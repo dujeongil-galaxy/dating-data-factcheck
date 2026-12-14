@@ -169,6 +169,7 @@ Settings → Pages → Source 选 `Deploy from a branch`，分支 `main`、目�
 - [Git 与 GitHub 中文教程](https://github.com/dujeongil-galaxy/git-github-tutorial)
 - [隧道火灾逃生模拟](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)
 - [戒网瘾学校之后](https://dujeongil-galaxy.github.io/internet-addiction-camps/)
+- [家庭教育 · Switch 退货话题讨论](https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/)
 - [隧道火灾逃生指南](https://dujeongil-galaxy.github.io/tunnel-fire-escape/)
 - [投资理财五个公式](https://github.com/dujeongil-galaxy/investment-formulas)
 - [两起恶性事件记录](https://dujeongil-galaxy.github.io/jp-attacks/)

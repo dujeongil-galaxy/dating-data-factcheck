@@ -169,6 +169,7 @@ Other projects on the same account, each with its own content — take what inte
 - [Git and GitHub Chinese Tutorial](https://github.com/dujeongil-galaxy/git-github-tutorial)
 - [Tunnel Fire Escape Simulation](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)
 - [After the Internet-Addiction Camps](https://dujeongil-galaxy.github.io/internet-addiction-camps/)
+- [Parenting: The Switch Refund Debate](https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/)
 - [Tunnel Fire Escape Guide](https://dujeongil-galaxy.github.io/tunnel-fire-escape/)
 - [Five Investment Formulas](https://github.com/dujeongil-galaxy/investment-formulas)
 - [Two Serious Incident Records](https://dujeongil-galaxy.github.io/jp-attacks/)

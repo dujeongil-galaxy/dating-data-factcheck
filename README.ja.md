@@ -169,6 +169,7 @@ Settings → Pages → Source で `Deploy from a branch` を選択、ブラン�
 - [Git と GitHub 中国語チュートリアル](https://github.com/dujeongil-galaxy/git-github-tutorial)
 - [トンネル火災逃生シミュレーション](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)
 - [ネット依存矯正施設のその後](https://dujeongil-galaxy.github.io/internet-addiction-camps/)
+- [子育て · Switch 返金をめぐる議論](https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/)
 - [トンネル火災逃生ガイド](https://dujeongil-galaxy.github.io/tunnel-fire-escape/)
 - [投資理财の5つの公式](https://github.com/dujeongil-galaxy/investment-formulas)
 - [二つの悪質事件記録](https://dujeongil-galaxy.github.io/jp-attacks/)

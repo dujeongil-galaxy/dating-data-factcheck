@@ -169,6 +169,7 @@ Settings → Pages → Source 에서 `Deploy from a branch` 를 선택하고, �
 - [Git 및 GitHub 중국어 튜토리얼](https://github.com/dujeongil-galaxy/git-github-tutorial)
 - [터널 화재 대피 시뮬레이션](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)
 - [넷중독 학교 이후](https://dujeongil-galaxy.github.io/internet-addiction-camps/)
+- [자녀 교육 · Switch 환불 논쟁](https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/)
 - [터널 화재 대피 가이드](https://dujeongil-galaxy.github.io/tunnel-fire-escape/)
 - [투자 재테크 다섯 공식](https://github.com/dujeongil-galaxy/investment-formulas)
 - [두 건의 중대 사건 기록](https://dujeongil-galaxy.github.io/jp-attacks/)
