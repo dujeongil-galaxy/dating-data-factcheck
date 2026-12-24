@@ -6,6 +6,8 @@
 
 # 연애 데이터 검증 데스크
 
+> 本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.
+
 ### 👉 [여기를 눌러 온라인 사이트 열기](https://dujeongil-galaxy.github.io/dating-data-factcheck/)　·　[GitHub에서 렌더링된 이 페이지 보기](https://github.com/dujeongil-galaxy/dating-data-factcheck)
 
 > Pages 주소 뒤에 `/README.md` 를 붙여 이 페이지를 열면 **순수 텍스트**(레이아웃이 렌더링되지 않음)가 나옵니다. 렌더링 결과를 보려면 위의 두 번째 링크를 사용하세요.

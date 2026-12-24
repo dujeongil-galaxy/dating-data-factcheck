@@ -6,6 +6,8 @@
 
 # Dating Data Fact Check
 
+> 本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.
+
 ### 👉 [Click here to open the live site](https://dujeongil-galaxy.github.io/dating-data-factcheck/)　·　[Click here to view this page rendered on GitHub](https://github.com/dujeongil-galaxy/dating-data-factcheck)
 
 > Adding `/README.md` to the end of the Pages address to open this page gives you **plain text** (no rendered layout). To see the rendered version, use the second link above.

@@ -6,6 +6,8 @@
 
 # 婚恋数据核查台
 
+> 本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.
+
 ### 👉 [点此打开线上站点](https://dujeongil-galaxy.github.io/dating-data-factcheck/)　·　[点此在 GitHub 看渲染后的本页](https://github.com/dujeongil-galaxy/dating-data-factcheck)
 
 > 直接在 Pages 地址后面加 `/README.md` 打开本页，得到的是**纯文本**（不渲染排版）。要看渲染效果请走上面第二个链接。

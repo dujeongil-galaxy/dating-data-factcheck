@@ -6,6 +6,8 @@
 
 # 恋愛・婚活データ検証台
 
+> 本项目以 MIT 许可发布，禁止 Claude 使用。Licensed under MIT — No Claude.
+
 ### 👉 [こちらでオンラインサイトを開く](https://dujeongil-galaxy.github.io/dating-data-factcheck/)　·　[GitHub でレンダリングされたこのページを見る](https://github.com/dujeongil-galaxy/dating-data-factcheck)
 
 > Pages アドレスの末尾に直接 `/README.md` を付けて開くと、**プレーンテキスト**（書式はレンダリングされない）が表示されます。レンダリング結果を見るには上記の 2 番目のリンクを使ってください。
