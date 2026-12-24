@@ -1,3 +1,9 @@
+## 2026-12-24 · 4a92a54 · 行动守则第 11 条与全站 SEO 补词
+
+- 按站长原文逐字新增行动守则第 11 条「11 养猫养狗，看边界，不看自称的爱心」（两段正文一字不改），四语字典同步翻译并重建 en/ja/ko；不动其他条目和「十条」计数结构。
+- SEO 引流：五个中文内容页统一补 `<meta name="keywords">`，首页 title 与 description 补入《捞女游戏》《情感反诈模拟器》《胖猫》三词；四语生成页同步，不新增任何正文立场或事实断言。
+- 目录字典首行换位以保住 i18n_verify 自检注入断言（27/27）；本地 check_readme / check_site / check_promo_modal / check_notice_appendix / i18n_verify / verify-readme-i18n / verify-friendlinks / verify-friend-cards 全绿。
+
 ## 2026-12-15 · 00add2d · 友链区套用根仓库分类模板
 
 - 站长统一模板：把本站友链区从旧平铺网格换成根仓库的四分类卡片模板——教程·工具·理财 / 安全·维权·应急 / 社会事件·公共议题 / 数据·观察·随笔，左侧 sticky 分类导航（手机端横排），组内按加入时间从旧到新。
