@@ -149,7 +149,17 @@ def verify(s):
                 if page != want:
                     e.append(tag + ': 与字典/中文源页不同步（需重跑 i18n_build.py）')
             except SystemExit as ex:
-                e.append(tag + ': 重建失败 -> %s' % str(ex)[:80])
+                # 友链同步等外部脚本会把新中文文案直接写进 en/ja/ko，字典缺条目时
+                # build_page 只抛前 4 条，排查要反复跑。这里把缺失清单一次性列全，
+                # 便于直接到 scripts/i18n-data.tsv 补四语后重跑 i18n_build.py。
+                miss = sorted(getattr(B, 'MISSING', []) or [])
+                detail = str(ex)[:80]
+                if miss:
+                    detail = '未翻译 %d 条: %s' % (
+                        len(miss), ' | '.join(m[:60] for m in miss[:8]))
+                    if len(miss) > 8:
+                        detail += ' | …（共 %d 条，见 scripts/i18n-data.tsv）' % len(miss)
+                e.append(tag + ': 重建失败 -> %s' % detail)
             if B.SITE + 'jp/' in page:
                 e.append(tag + ': 生成页仍指向 /jp/ 旧语言目录')
             if '<html lang="%s">' % B.HTML_LANG[lang] not in page:
