@@ -163,23 +163,54 @@ Reverse chronological, including mistakes later fixed, recorded truthfully. **Th
 
 
 <!-- FLN:START -->
-## Friend Links
 
-Other projects on the same account, each with its own content — take what interests you:
+## 友链
 
-- [12321 Complaint Guide](https://dujeongil-galaxy.github.io/12321-complaint-guide/)
+同一账号下的其他项目（有 GitHub Pages 的挂网页，没网页的挂仓库页），按建站时间从旧到新排列。
+
+### Tutorials · Tools · Finance
+
+- [Investment Formula Notes](https://github.com/dujeongil-galaxy/investment-formulas/blob/main/formulas.md)
 - [Git and GitHub Chinese Tutorial](https://github.com/dujeongil-galaxy/git-github-tutorial)
-- [Tunnel Fire Escape Simulation](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)
-- [After the Internet-Addiction Camps](https://dujeongil-galaxy.github.io/internet-addiction-camps/)
-- [Parenting: The Switch Refund Debate](https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/)
-- [Tunnel Fire Escape Guide](https://dujeongil-galaxy.github.io/tunnel-fire-escape/)
-- [Five Investment Formulas](https://github.com/dujeongil-galaxy/investment-formulas)
-- [Two Serious Incident Records](https://dujeongil-galaxy.github.io/jp-attacks/)
-- [Notes on Observing Pain](https://dujeongil-galaxy.github.io/crab-pain/)
-- [A Reason for Liking Korea](https://dujeongil-galaxy.github.io/why-i-like-korea/)
-- [ShuangxiuGo - Company Weekend Rating](https://dujeongil-galaxy.github.io/shuangxiugou/)
-- [Chengdu Metro 16 Years](https://dujeongil-galaxy.github.io/chengdu-metro-16-years/)
-- [Car ETC and NOA Fee Comparison](https://dujeongil-galaxy.github.io/etc-fee-comparison/)
-- [Site Home](https://dujeongil-galaxy.github.io/)
-- [Putian Hospital List](https://dujeongil-galaxy.github.io/putian-hospital-list/)
+- [Visa / Mastercard Multi-currency Balance Ledger](https://dujeongil-galaxy.github.io/visa-mastercard-balance-ledger/)
+- [Android Daily Check-in Reminder](https://github.com/dujeongil-galaxy/android-daily-checkin-reminder)
+- [Computer Networking Beginner Guide](https://dujeongil-galaxy.github.io/computer-network-beginner-guide/)
+- [Windows Installation Principles](https://dujeongil-galaxy.github.io/windows-install-principle/)
+- [hosts File Explained](https://dujeongil-galaxy.github.io/hosts-file-explained/)
+
+### Safety · Rights · Emergency
+
+- [How to escape a tunnel fire](https://dujeongil-galaxy.github.io/tunnel-fire-escape/)
+- [Tunnel · 90 Seconds](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)
+- [12321 Complaint Guide for Harassment Calls](https://dujeongil-galaxy.github.io/12321-complaint-guide/)
+- [Nanjing 2·23 High-rise Fire](https://dujeongil-galaxy.github.io/nanjing-223-highrise-fire/)
+- [Car Owner Annual-inspection Rights Guide](https://dujeongil-galaxy.github.io/baoli-nianjian-weiquan/)
 - [Phone Stolen Emergency Guide](https://dujeongil-galaxy.github.io/phone-stolen-emergency-guide/)
+- [Vocational Student Rights Guide](https://dujeongil-galaxy.github.io/vocational-student-rights/)
+
+### Social Events · Public Issues
+
+- [Putian Hospital List](https://dujeongil-galaxy.github.io/putian-hospital-list/)
+- [Do Crabs Feel Pain?](https://dujeongil-galaxy.github.io/crab-pain/)
+- [Two Serious Incident Records](https://dujeongil-galaxy.github.io/jp-attacks/)
+- [After the internet-addiction camps](https://dujeongil-galaxy.github.io/internet-addiction-camps/)
+- [Teacher-Student Conflict Cases](https://dujeongil-galaxy.github.io/teacher-student-conflict-cases/)
+- [Family Education · Switch Return Debate](https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/)
+- [Family Education · Courage and Confidence for Daughters](https://dujeongil-galaxy.github.io/daughter-brave-over-docile/)
+- [Jishou Campus Self-Defense Case](https://dujeongil-galaxy.github.io/jishou-defense-case/)
+- [Which Patient Should the Doctor Save](https://dujeongil-galaxy.github.io/doctor-and-the-accused/)
+- [Family Education · Well-Behaved Children Losing Out](https://dujeongil-galaxy.github.io/docile-kid-loses-out/)
+- [Shenzhen “wrong-way ride-hailing” dispute: what followed the police review](https://dujeongil-galaxy.github.io/shenzhen-wrong-way-case/)
+- [Religious Rule and Women's Status](https://dujeongil-galaxy.github.io/theocracy-and-women/)
+- [HPV Vaccine: School Still Pressures Parents After Written Refusal](https://dujeongil-galaxy.github.io/hpv-vaccine-school-pressure/)
+
+### Data · Observation · Essays
+
+- [Car ETC and NOA Fee Comparison](https://dujeongil-galaxy.github.io/etc-fee-comparison/)
+- [ShuangxiuGo](https://dujeongil-galaxy.github.io/shuangxiugou/)
+- [A Reason for Korea](https://dujeongil-galaxy.github.io/why-i-like-korea/)
+- [Chengdu Metro 16 Years](https://dujeongil-galaxy.github.io/chengdu-metro-16-years/)
+
+### Site Directory
+
+- [Site Home](https://dujeongil-galaxy.github.io/) —— 同一账号下所有项目的入口

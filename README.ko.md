@@ -163,23 +163,54 @@ Settings → Pages → Source 에서 `Deploy from a branch` 를 선택하고, �
 
 
 <!-- FLN:START -->
-## 친구 링크
 
-같은 계정의 다른 프로젝트입니다. 내용은 각각 독립적이며 관심 있는 것을 골라 보세요:
+## 友链
 
-- [12321 괴롭힘 전화 신고 가이드](https://dujeongil-galaxy.github.io/12321-complaint-guide/)
+同一账号下的其他项目（有 GitHub Pages 的挂网页，没网页的挂仓库页），按建站时间从旧到新排列。
+
+### 튜토리얼 · 도구 · 재테크
+
+- [투자 공식 노트](https://github.com/dujeongil-galaxy/investment-formulas/blob/main/formulas.md)
 - [Git 및 GitHub 중국어 튜토리얼](https://github.com/dujeongil-galaxy/git-github-tutorial)
-- [터널 화재 대피 시뮬레이션](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)
-- [넷중독 학교 이후](https://dujeongil-galaxy.github.io/internet-addiction-camps/)
-- [자녀 교육 · Switch 환불 논쟁](https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/)
-- [터널 화재 대피 가이드](https://dujeongil-galaxy.github.io/tunnel-fire-escape/)
-- [투자 재테크 다섯 공식](https://github.com/dujeongil-galaxy/investment-formulas)
-- [두 건의 중대 사건 기록](https://dujeongil-galaxy.github.io/jp-attacks/)
-- [통증 관찰 노트](https://dujeongil-galaxy.github.io/crab-pain/)
-- [한국을 좋아하는 이유](https://dujeongil-galaxy.github.io/why-i-like-korea/)
-- [쌍휴구 · 기업 주 5일제 평가](https://dujeongil-galaxy.github.io/shuangxiugou/)
-- [청두 지하철 16년](https://dujeongil-galaxy.github.io/chengdu-metro-16-years/)
-- [차량 ETC 및 NOA 요금 비교](https://dujeongil-galaxy.github.io/etc-fee-comparison/)
-- [사이트 홈](https://dujeongil-galaxy.github.io/)
+- [Visa / Mastercard 다통화 잔액 장부](https://dujeongil-galaxy.github.io/visa-mastercard-balance-ledger/)
+- [Android 매일 체크인 리마인더](https://github.com/dujeongil-galaxy/android-daily-checkin-reminder)
+- [컴퓨터 네트워크 입문](https://dujeongil-galaxy.github.io/computer-network-beginner-guide/)
+- [Windows 설치 원리](https://dujeongil-galaxy.github.io/windows-install-principle/)
+- [hosts 파일 해설](https://dujeongil-galaxy.github.io/hosts-file-explained/)
+
+### 안전 · 권리 · 응급
+
+- [터널 화재 대피 방법](https://dujeongil-galaxy.github.io/tunnel-fire-escape/)
+- [터널 · 90초](https://dujeongil-galaxy.github.io/tunnel-fire-escape-sim/)
+- [12321 괴롭힘 전화 신고 가이드](https://dujeongil-galaxy.github.io/12321-complaint-guide/)
+- [난징 2·23 고층 화재 분석](https://dujeongil-galaxy.github.io/nanjing-223-highrise-fire/)
+- [자동차 검사 권리 보호 가이드](https://dujeongil-galaxy.github.io/baoli-nianjian-weiquan/)
+- [휴대폰 도난 응급 가이드](https://dujeongil-galaxy.github.io/phone-stolen-emergency-guide/)
+- [직업학교 학생 권리 보호 안내](https://dujeongil-galaxy.github.io/vocational-student-rights/)
+
+### 사회 사건 · 공공 이슈
+
 - [푸티엔계 병원 목록](https://dujeongil-galaxy.github.io/putian-hospital-list/)
-- [휴대폰 도난 비상 대응 요령](https://dujeongil-galaxy.github.io/phone-stolen-emergency-guide/)
+- [게에게 통각이 있을까?](https://dujeongil-galaxy.github.io/crab-pain/)
+- [두 건의 중대 사건 기록](https://dujeongil-galaxy.github.io/jp-attacks/)
+- [넷중독 학교 이후](https://dujeongil-galaxy.github.io/internet-addiction-camps/)
+- [교사-학생 갈등 비교](https://dujeongil-galaxy.github.io/teacher-student-conflict-cases/)
+- [가정 교육 · Switch 반품 논의](https://dujeongil-galaxy.github.io/parenting-switch-refund-debate/)
+- [가정 교육 · 딸의 용기와 자신감](https://dujeongil-galaxy.github.io/daughter-brave-over-docile/)
+- [지쇼우 캠퍼스 정당방위 사건](https://dujeongil-galaxy.github.io/jishou-defense-case/)
+- [의사는 누구를 살려야 하는가](https://dujeongil-galaxy.github.io/doctor-and-the-accused/)
+- [가정 교육 · 착한 아이가 손해 보는 이야기](https://dujeongil-galaxy.github.io/docile-kid-loses-out/)
+- [선전 “차량호출 역주행 거부” 논란: 경찰 확인 이후의 후속](https://dujeongil-galaxy.github.io/shenzhen-wrong-way-case/)
+- [종교 통치와 여성의 지위](https://dujeongil-galaxy.github.io/theocracy-and-women/)
+- [HPV 백신: 보호자가 서명으로 접종 거부했는데도 학교가 압박](https://dujeongil-galaxy.github.io/hpv-vaccine-school-pressure/)
+
+### 데이터 · 관찰 · 에세이
+
+- [차량 ETC 및 NOA 요금 비교](https://dujeongil-galaxy.github.io/etc-fee-comparison/)
+- [ShuangxiuGo](https://dujeongil-galaxy.github.io/shuangxiugou/)
+- [한국을 좋아하는 이유](https://dujeongil-galaxy.github.io/why-i-like-korea/)
+- [청두 지하철 16년](https://dujeongil-galaxy.github.io/chengdu-metro-16-years/)
+
+### 사이트 입구
+
+- [사이트 홈](https://dujeongil-galaxy.github.io/) —— 同一账号下所有项目的入口
