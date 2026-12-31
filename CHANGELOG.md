@@ -1,3 +1,9 @@
+## 2027-01-01 · 7fe9375 · 首页新增背景音乐《Renegade》
+
+- 按站长要求给首页加 BGM：新增 `assets/renegade-bgm.mp3`（THE SQUAD / IVE / PUBG《Renegade》）与 `assets/bgm.js` 单实例播放器（设计参照双休购首页 BGM：手机端左下角常驻悬浮按钮点一下开 / 关，桌面端不显示图标；期望状态存 `localStorage['dating-bgm']`，只有点按钮才写；pagehide 只暂停不改状态，pageshow / 标签页重新可见时恢复；被浏览器拦下自动播放时首个用户手势补播）。
+- `index.html` 末尾挂 `<script defer src="./assets/bgm.js?v=1"></script>`，`python scripts/i18n_build.py` 重建 en/ja/ko：仅三张 index 生成页各多一行、脚本路径自动加 `../`；`bgm.js` 按 `location.pathname` 判定 `/en|ja|ko/` 取 `../assets/renegade-bgm.mp3`，语言标签按 `<html lang>` 取四语 aria-label。
+- 校验：`i18n_verify.py`（604 条字典 · SELF-TEST 27/27）、`i18n_build.py` 重建零 diff、`check_readme.py`、`check_site.py`、`check_promo_modal.py`、`check_notice_appendix.py` 全绿；新增素材不在 `check_site.py` 的明文素材禁用扩展名（图片 / 视频 / PDF）内，密文白名单两项不变。
+
 ## 2026-12-24 · 9cb6f2b · 全站最后更新日期统一
 
 - 五个中文源页页脚 + `picks.html` 首屏「最后更新 2026-12-08」→ 2026-12-24；字典第 128、365 行四语日期同步，重建 18 页生成页（共 21 文件、26 处）。
